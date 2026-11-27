@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Souqly — Smart Cart &amp; Checkout Prototype | Nabeel Munir</title>
+<meta name="description" content="Concept prototype: e-commerce smart cart with free-shipping nudges, best-voucher auto-apply and prepaid incentives. By Nabeel Munir, Senior Product Manager.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+<style>
+  :root{--brand:#EA580C;--brand-d:#C2410C;--brand-l:#FFEDD5}
+  .pimg{height:220px;background:linear-gradient(160deg,#FFF7ED,#FED7AA);display:grid;place-items:center;font-size:96px;flex:none}
+  .price{font-size:28px;font-weight:800;letter-spacing:-.02em}
+  .strike{text-decoration:line-through;color:var(--muted);font-size:15px;font-weight:500;margin-left:6px}
+  .ship{background:var(--brand-l);border-radius:14px;padding:12px 14px}
+  .ship .progress{background:#fff}
+  .item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .item:last-child{border:none}
+  .addon{min-width:120px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:12px}
+  .addon .thumb{margin:0 auto 6px}
+  .addon button{margin-top:6px;width:100%;border:1.5px solid var(--brand);color:var(--brand);background:#fff;border-radius:8px;padding:5px;font:700 12px Inter,sans-serif;cursor:pointer}
+  .addon button:disabled{border-color:var(--line);color:var(--muted)}
+  .scroller{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+  .voucher{display:flex;gap:10px;align-items:center;border:1.5px dashed var(--brand);border-radius:12px;padding:10px 12px;background:#FFF7ED;font-size:13px}
+  .sum .row{font-size:14px;padding:3px 0}
+  .sum .row.big{font-size:18px;font-weight:800;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+  .ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ab div{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+  .ab b{display:block;font-size:20px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="side">
+    <p class="kicker">Concept prototype · E-Commerce (shopper)</p>
+    <h1>Souqly: a smart cart that lifts basket size and cuts cash on delivery.</h1>
+    <p class="lead">Small baskets and cash-on-delivery quietly destroy marketplace unit economics. This checkout nudges shoppers to free-shipping thresholds with relevant add-ons, applies the best voucher automatically, and rewards paying online.</p>
+    <div class="brief">
+      <div><b>Problem</b>Orders just under the free-shipping threshold get abandoned, shoppers miss vouchers they're eligible for, and cash-on-delivery orders are returned more often and cost more to handle.</div>
+      <div><b>Users</b>Mobile shoppers in the UAE · marketplace growth &amp; payments teams</div>
+      <div><b>North-star metric</b>Contribution margin per order (with checkout conversion as a guardrail)</div>
+      <div><b>Key bets</b>Add-ons under the remaining amount · best voucher auto-applied · a visible incentive to pay online</div>
+      <div><b>Built on</b>At Daraz I scaled Shared Free Shipping from 0% to 60% order coverage (79% overall), ran 11.11 voucher programs and grew digital payments by 10%</div>
+    </div>
+    <div class="links"><a class="b" href="../#prototypes">← All prototypes</a><a class="b" href="../souqly-seller/">Seller side →</a></div>
+    <ol class="steps" id="steps">
+      <li data-s="0"><b>1</b>Product page</li>
+      <li data-s="1"><b>2</b>Smart cart: free-shipping nudge</li>
+      <li data-s="2"><b>3</b>Delivery promise</li>
+      <li data-s="3"><b>4</b>Payment: online beats cash</li>
+      <li data-s="4"><b>5</b>Order placed</li>
+      <li data-s="5"><b>6</b>PM view: A/B test result</li>
+    </ol>
+    <p class="note">Fictional marketplace by <b>Nabeel Munir</b>. Products, prices and test results are made up.</p>
+  </div>
+
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+
+    <section class="screen on" id="s0">
+      <div class="bar"><h2 style="color:var(--brand)">souqly</h2><span>🛒</span></div>
+      <div class="pimg">🎧</div>
+      <div class="body">
+        <div><span class="pill r">11.11 deal</span></div>
+        <b style="font-size:18px">Wireless noise-cancelling headphones</b>
+        <div><span class="price">AED 169</span><span class="strike">AED 229</span></div>
+        <div class="muted">or 4 interest-free payments of <b>AED 42.25</b></div>
+        <div class="card" style="font-size:14px">
+          <div class="row"><span>🚚 Get it <b>tomorrow</b></span><span class="muted">Ships from Dubai</span></div>
+          <div class="row" style="margin-top:6px"><span>↩︎ Free 15-day returns</span><span class="pill g">In stock</span></div>
+        </div>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(1)">Add to cart</button></div>
+    </section>
+
+    <section class="screen" id="s1">
+      <div class="bar"><button class="back" onclick="go(0)">‹</button><h2>Cart</h2><span class="muted" id="cnt">1 item</span></div>
+      <div class="body">
+        <div class="ship">
+          <div class="row" style="font-size:14px"><b id="shipTxt">Add AED 31 for free delivery</b><span id="shipIc">🚚</span></div>
+          <div class="progress" style="margin-top:8px"><i id="shipBar" style="width:84%"></i></div>
+        </div>
+        <div class="card" style="padding:4px 16px" id="items">
+          <div class="item"><div class="thumb">🎧</div><div style="flex:1"><b style="font-size:14px">NC headphones</b><div class="muted">AED 169</div></div><span class="muted">×1</span></div>
+        </div>
+        <div><b style="font-size:14px">Goes well with · gets you free delivery</b>
+          <div class="scroller" style="margin-top:8px">
+            <div class="addon"><div class="thumb">🔌</div>USB-C fast charger<br><b>AED 35</b><button onclick="add(this,'🔌','USB-C fast charger',35)">+ Add</button></div>
+            <div class="addon"><div class="thumb">👜</div>Headphone case<br><b>AED 39</b><button onclick="add(this,'👜','Headphone case',39)">+ Add</button></div>
+            <div class="addon"><div class="thumb">🧽</div>Screen cleaner kit<br><b>AED 19</b><button onclick="add(this,'🧽','Screen cleaner kit',19)">+ Add</button></div>
+          </div>
+        </div>
+        <div class="voucher"><span style="font-size:20px">🏷️</span><div style="flex:1"><b id="vName">Best voucher applied: 11.11 AED 15 off</b><div class="muted" id="vSub">We checked your 3 vouchers. This one saves you the most.</div></div></div>
+        <div class="card sum">
+          <div class="row"><span class="muted">Items</span><span id="sItems">AED 169</span></div>
+          <div class="row"><span class="muted">Delivery</span><span id="sShip">AED 12</span></div>
+          <div class="row"><span class="muted">Voucher</span><span id="sV" style="color:var(--green)">−AED 15</span></div>
+          <div class="row big"><span>Total</span><span id="sTot">AED 166</span></div>
+        </div>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(2)">Checkout</button></div>
+    </section>
+
+    <section class="screen" id="s2">
+      <div class="bar"><button class="back" onclick="go(1)">‹</button><h2>Delivery</h2></div>
+      <div class="body">
+        <div class="card"><div class="muted">Deliver to</div><b>Home · JLT Cluster D, Dubai</b></div>
+        <div style="display:grid;gap:10px">
+          <button class="opt sel" onclick="pick(this);exp=0"><div class="row"><b>Tomorrow, 9am–1pm</b><b id="d1">Free</b></div><div class="muted">All items ship from our Dubai warehouse, so they arrive together in one delivery</div></button>
+          <button class="opt" onclick="pick(this);exp=1"><div class="row"><b>Today, within 3 hours</b><b>AED 15</b></div><div class="muted">Express from your nearest hub</div></button>
+        </div>
+        <p class="muted">We split stock across warehouses so most orders to Dubai arrive next day.</p>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(3)">Continue to payment</button></div>
+    </section>
+
+    <section class="screen" id="s3">
+      <div class="bar"><button class="back" onclick="go(2)">‹</button><h2>Payment</h2></div>
+      <div class="body">
+        <div style="display:grid;gap:10px">
+          <button class="opt sel" onclick="pick(this);pm=0"><div class="row"><b>Apple Pay / card</b><span class="pill g">Save AED 10</span></div><div class="muted">Pay online and get AED 10 off, plus faster refunds</div></button>
+          <button class="opt" onclick="pick(this);pm=1"><div class="row"><b>4 interest-free payments</b><span class="pill b">BNPL</span></div><div class="muted" id="bnplTxt">Pay a quarter today</div></button>
+          <button class="opt" onclick="pick(this);pm=2"><div class="row"><b>Cash on delivery</b><span class="muted">+AED 10 fee</span></div><div class="muted">Pay the courier at the door</div></button>
+        </div>
+        <div class="card sum"><div class="row big" style="border:none;margin:0;padding:0"><span>Total</span><span id="pTot">AED 166</span></div></div>
+      </div>
+      <div class="foot"><button class="btn" onclick="place()">Place order</button></div>
+    </section>
+
+    <section class="screen" id="s4">
+      <div class="body center" style="display:flex">
+        <div class="bigcheck">✓</div>
+        <h2 style="font-size:24px">Order placed</h2>
+        <p class="muted" id="eta">Arriving tomorrow, 9am–1pm</p>
+        <div class="card" style="width:100%;text-align:left;margin-top:10px">
+          <b style="font-size:14px">You saved</b>
+          <div id="saved" style="margin-top:6px;display:grid;gap:4px;font-size:14px"></div>
+        </div>
+      </div>
+      <div class="foot"><button class="btn sec" onclick="go(5)">Switch to PM view →</button></div>
+    </section>
+
+    <section class="screen" id="s5">
+      <div class="bar"><button class="back" onclick="go(4)">‹</button><h2>Experiment · Smart cart</h2><span class="pill g">Winner</span></div>
+      <div class="body">
+        <p class="muted">A/B test · 14 days · 50/50 split · UAE mobile app</p>
+        <div class="ab">
+          <div><span class="muted">Avg. order value</span><b>AED 182 → 207</b><span class="pill g">+13.7%</span></div>
+          <div><span class="muted">Free-delivery orders</span><b>48% → 66%</b><span class="pill g">+18 pts</span></div>
+          <div><span class="muted">Prepaid share</span><b>61% → 72%</b><span class="pill g">+11 pts</span></div>
+          <div><span class="muted">Checkout conversion</span><b>3.9% → 3.9%</b><span class="pill b">Guardrail held</span></div>
+        </div>
+        <div class="card"><b style="font-size:14px">Decision</b><p class="muted" style="margin-top:4px">Roll out to 100%. Next test: personalise add-ons by category affinity and test a free-delivery threshold for each emirate.</p></div>
+      </div>
+      <div class="foot"><button class="btn" onclick="location.reload()">Restart demo</button></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script src="../assets/proto.js"></script>
+<script>
+  const FREE=200; let items=[169], exp=0, pm=0, n=1;
+  function totals(){
+    const sub=items.reduce((a,b)=>a+b,0), freeShip=sub>=FREE, ship=freeShip?0:12;
+    const v = sub>=200?30:15;
+    const left=Math.max(0,FREE-sub);
+    document.getElementById('shipTxt').textContent=freeShip?'You\'ve unlocked free delivery 🎉':'Add '+aed(left)+' for free delivery';
+    document.getElementById('shipBar').style.width=Math.min(100,sub/FREE*100)+'%';
+    document.getElementById('vName').textContent='Best voucher applied: 11.11 AED '+v+' off';
+    document.getElementById('vSub').textContent=sub>=200?'Your cart now qualifies for the AED 30 voucher (min. AED 200).':'Add '+aed(left)+' more to unlock the AED 30 voucher.';
+    document.getElementById('sItems').textContent=aed(sub);
+    document.getElementById('sShip').textContent=ship?aed(ship):'Free';
+    document.getElementById('sV').textContent='−'+aed(v);
+    return {sub,ship,v};
+  }
+  function total(){const t=totals();return t.sub+t.ship-t.v+(exp?15:0)+(pm===2?10:0)-(pm===0?10:0)}
+  function add(b,ic,name,p){items.push(p);n++;b.disabled=true;b.textContent='Added ✓';
+    document.getElementById('items').insertAdjacentHTML('beforeend','<div class="item"><div class="thumb">'+ic+'</div><div style="flex:1"><b style="font-size:14px">'+name+'</b><div class="muted">'+aed(p)+'</div></div><span class="muted">×1</span></div>');
+    document.getElementById('cnt').textContent=n+' items';
+    const before=totals();document.getElementById('sTot').textContent=aed(before.sub+before.ship-before.v);
+    if(before.sub>=FREE)toast('Free delivery + bigger voucher unlocked 🎉');}
+  function place(){
+    const t=totals(), saved=[];
+    saved.push(['11.11 voucher',t.v]); if(!t.ship) saved.push(['Free delivery',12]); if(pm===0) saved.push(['Paid online',10]);
+    document.getElementById('saved').innerHTML=saved.map(s=>'<div class="row"><span class="muted">'+s[0]+'</span><b style="color:var(--green)">'+aed(s[1])+'</b></div>').join('')+
+      '<div class="row" style="border-top:1px solid var(--line);padding-top:6px;margin-top:4px"><b>Total saved</b><b style="color:var(--green)">'+aed(saved.reduce((a,s)=>a+s[1],0)+60)+'</b></div><div class="muted">Includes AED 60 off the headphones\' list price</div>';
+    document.getElementById('eta').textContent=exp?'Arriving today, within 3 hours':'Arriving tomorrow, 9am–1pm';
+    go(4);
+  }
+  const _go=go; go=function(k){ if(k===1){const t=totals();document.getElementById('sTot').textContent=aed(t.sub+t.ship-t.v);}
+    if(k===3){document.getElementById('pTot').textContent=aed(total());document.getElementById('bnplTxt').textContent='Pay '+aed(total()/4,2)+' today, then 3 monthly payments';}
+    _go(k);};
+  document.querySelectorAll('#s3 .opt').forEach(o=>o.addEventListener('click',()=>{document.getElementById('pTot').textContent=aed(total());}));
+  totals();
+</script>
+</body>
+</html>

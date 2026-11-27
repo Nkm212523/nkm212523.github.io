@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sukoon — Fractional Real Estate Prototype | Nabeel Munir</title>
+<meta name="description" content="Concept prototype: fractional Dubai property investing from AED 2,000, with UAE Pass verification and P2P resale. By Nabeel Munir, Senior Product Manager.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+<style>
+  :root{--brand:#065F46;--brand-d:#064E3B;--brand-l:#D1FAE5;--gold:#B4912F}
+  .prop{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;padding:0;width:100%}
+  .img{height:120px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:700;font-size:13px}
+  .i1{background:linear-gradient(160deg,#0EA5E9 0%,#0369A1 55%,#1E3A5F 100%)}
+  .i2{background:linear-gradient(160deg,#F59E0B,#B45309 60%,#78350F)}
+  .i3{background:linear-gradient(160deg,#64748B,#334155 60%,#0F172A)}
+  .img span{background:rgba(0,0,0,.35);padding:4px 8px;border-radius:6px}
+  .pbody{padding:12px 14px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+  .stats div{background:var(--bg);border-radius:10px;padding:8px}
+  .stats b{display:block;font-size:15px}
+  .stats span{font-size:11px;color:var(--muted)}
+  input[type=range]{padding:0;border:none;accent-color:var(--brand);height:28px}
+  .uaepass{background:#fff;border:2px solid #111;color:#111;display:flex;align-items:center;justify-content:center;gap:10px}
+  .uaepass:hover{background:#F1F5F9}
+  .uaepass i{font-style:normal;width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,#00843D,#C8102E);display:inline-block}
+  .hold{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .hold:last-child{border:none}
+  .sw{width:44px;height:44px;border-radius:10px;flex:none}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="side">
+    <p class="kicker">Concept prototype · PropTech / Fintech</p>
+    <h1>Sukoon: own a piece of Dubai property from AED 2,000.</h1>
+    <p class="lead">Dubai property is one of the region's most popular investments, but a typical down payment puts it out of reach for most residents. Sukoon lets you buy fractional shares, earn monthly rent, and sell your shares to other investors whenever you choose.</p>
+    <div class="brief">
+      <div><b>Problem</b>High entry tickets, long lock-ins and paperwork keep salaried residents out of property investing.</div>
+      <div><b>Users</b>First-time investors earning a salary in the UAE · existing investors wanting to diversify</div>
+      <div><b>North-star metric</b>Monthly active investors (people investing or holding shares each month)</div>
+      <div><b>Key bets</b>Low minimum ticket · UAE Pass verification makes onboarding near-instant · a resale market solves the "I'm locked in" fear</div>
+      <div><b>Built on</b>The product type I work on at Onov8 (a fractional real estate platform with P2P selling and investment modules) and my UAE Pass integration experience</div>
+    </div>
+    <div class="links"><a class="b" href="../#prototypes">← All prototypes</a></div>
+    <ol class="steps" id="steps">
+      <li data-s="0"><b>1</b>Explore properties</li>
+      <li data-s="1"><b>2</b>Property details &amp; documents</li>
+      <li data-s="2"><b>3</b>Choose how much to invest</li>
+      <li data-s="3"><b>4</b>Verify with UAE Pass</li>
+      <li data-s="4"><b>5</b>Portfolio &amp; monthly rent</li>
+      <li data-s="5"><b>6</b>Sell shares to other investors</li>
+    </ol>
+    <p class="note">Fictional product by <b>Nabeel Munir</b>. Properties, yields and numbers are made up. A real product would need the relevant UAE regulatory approvals, and returns are never guaranteed.</p>
+  </div>
+
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+
+    <section class="screen on" id="s0">
+      <div class="bar"><h2 style="color:var(--brand)">◆ Sukoon</h2><span class="muted">Explore</span></div>
+      <div class="body">
+        <div class="row"><b>Open for investment</b><span class="muted">3 properties</span></div>
+        <button class="prop" onclick="go(1)">
+          <div class="img i1"><span>Dubai Marina · 1BR</span></div>
+          <div class="pbody">
+            <div class="row"><b>Marina Gate 1BR, sea view</b><span class="pill g">Rented</span></div>
+            <div class="stats"><div><b>7.2%</b><span>Est. net yield</span></div><div><b>AED 2k</b><span>Minimum</span></div><div><b>214</b><span>Investors</span></div></div>
+            <div class="progress"><i style="width:78%"></i></div><div class="muted" style="margin-top:4px">78% funded · closes in 6 days</div>
+          </div>
+        </button>
+        <button class="prop" onclick="toast('Open Marina Gate in this demo')">
+          <div class="img i2"><span>JVC · Studio</span></div>
+          <div class="pbody"><div class="row"><b>Bloom Heights studio</b><span class="pill a">Funding</span></div>
+            <div class="stats"><div><b>8.1%</b><span>Est. net yield</span></div><div><b>AED 2k</b><span>Minimum</span></div><div><b>96</b><span>Investors</span></div></div>
+            <div class="progress"><i style="width:41%"></i></div></div>
+        </button>
+      </div>
+      <div class="tabs"><button class="on"><span>⌂</span>Explore</button><button onclick="toast('Finish an investment first')"><span>◔</span>Portfolio</button><button onclick="toast('Wallet: not in this prototype')"><span>▭</span>Wallet</button></div>
+    </section>
+
+    <section class="screen" id="s1">
+      <div class="bar"><button class="back" onclick="go(0)">‹</button><h2>Marina Gate 1BR</h2></div>
+      <div class="img i1" style="height:150px;flex:none"><span>Dubai Marina · 72 m² · floor 34</span></div>
+      <div class="body">
+        <div class="stats" style="margin:0"><div><b>AED 1.45M</b><span>Property price</span></div><div><b>AED 104k</b><span>Annual rent</span></div><div><b>7.2%</b><span>Est. net yield</span></div></div>
+        <div class="card">
+          <b style="font-size:14px">How you earn</b>
+          <div class="row" style="margin-top:8px"><span class="muted">Rental income</span><b>Paid monthly</b></div>
+          <div class="row"><span class="muted">Tenant</span><b>12-month lease ✓</b></div>
+          <div class="row"><span class="muted">Exit</span><b>Sell anytime · or at 5-yr sale</b></div>
+        </div>
+        <div class="card">
+          <b style="font-size:14px">Documents</b>
+          <div class="row" style="margin-top:8px"><span>📄 Title deed</span><span class="pill g">Verified</span></div>
+          <div class="row" style="margin-top:6px"><span>📄 Independent valuation</span><span class="pill g">Oct 2026</span></div>
+          <div class="row" style="margin-top:6px"><span>📄 Tenancy contract</span><span class="pill g">Registered</span></div>
+        </div>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(2)">Invest</button></div>
+    </section>
+
+    <section class="screen" id="s2">
+      <div class="bar"><button class="back" onclick="go(1)">‹</button><h2>How much?</h2></div>
+      <div class="body">
+        <div style="text-align:center"><div class="hero-num" id="amt">AED 5,000</div><div class="muted" id="own">0.34% of the property</div></div>
+        <input type="range" id="rng" min="2000" max="50000" step="500" value="5000" oninput="upd()">
+        <div class="row muted"><span>AED 2,000</span><span>AED 50,000</span></div>
+        <div class="card">
+          <div class="row"><span class="muted">Est. monthly rent to you</span><b id="mo">AED 30</b></div>
+          <div class="row" style="margin-top:6px"><span class="muted">Est. yearly income</span><b id="yr">AED 360</b></div>
+          <div class="row" style="margin-top:6px"><span class="muted">Platform fee (1.5%, one-time)</span><b id="fee">AED 75</b></div>
+          <div class="row" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><b>You pay</b><b id="pay">AED 5,075</b></div>
+        </div>
+        <p class="muted">Estimates are based on the current lease. Property values and rent can go down as well as up.</p>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(3)">Continue</button></div>
+    </section>
+
+    <section class="screen" id="s3">
+      <div class="bar"><button class="back" onclick="go(2)">‹</button><h2>Verify your identity</h2></div>
+      <div class="body">
+        <p style="font-size:15px">To invest, we need to verify your identity (KYC). With UAE Pass, it takes one tap: no document uploads.</p>
+        <div class="card" style="display:grid;gap:8px;font-size:14px">
+          <div>✓ Name, Emirates ID &amp; nationality, shared securely</div>
+          <div>✓ You approve inside the UAE Pass app</div>
+          <div>✓ One-time step for all future investments</div>
+        </div>
+        <div id="kycDone" style="display:none" class="card"><div class="row"><div><b>Sara Al Mansoori</b><div class="muted">Emirates ID verified via UAE Pass</div></div><span class="pill g">Verified</span></div></div>
+      </div>
+      <div class="foot"><button class="btn uaepass" id="kycBtn" onclick="kyc()"><i></i>Sign in with UAE PASS</button></div>
+    </section>
+
+    <section class="screen" id="s4">
+      <div class="bar"><h2>Portfolio</h2><span class="pill g">Invested ✓</span></div>
+      <div class="body">
+        <div class="card" style="background:var(--brand);color:#fff;border:none">
+          <div style="opacity:.8;font-size:13px">Portfolio value</div>
+          <div class="hero-num" id="pv">AED 13,000</div>
+          <div class="row" style="margin-top:6px;font-size:13px"><span style="opacity:.8">Rent received to date</span><b>AED 486</b></div>
+        </div>
+        <div class="card" style="padding:4px 16px">
+          <div class="hold"><div class="sw i1"></div><div style="flex:1"><b style="font-size:14px">Marina Gate 1BR</b><div class="muted" id="newHold">AED 5,000 · first rent in Feb</div></div><span class="pill b">New</span></div>
+          <div class="hold"><div class="sw i3"></div><div style="flex:1"><b style="font-size:14px">Downtown 2BR</b><div class="muted">AED 8,000 · AED 54/month</div></div><span class="pill g">+3.1%</span></div>
+        </div>
+        <div class="card"><div class="row"><span class="muted">Next rent payout</span><b>1 Feb · est. AED 84</b></div></div>
+      </div>
+      <div class="foot"><button class="btn sec" onclick="go(5)">Sell Downtown 2BR shares →</button></div>
+    </section>
+
+    <section class="screen" id="s5">
+      <div class="bar"><button class="back" onclick="go(4)">‹</button><h2>Sell shares</h2></div>
+      <div class="body">
+        <div class="card"><div class="row"><b>Downtown 2BR</b><span class="muted">You own AED 8,000</span></div>
+          <div class="row" style="margin-top:6px"><span class="muted">Latest valuation of your shares</span><b>AED 8,248</b></div></div>
+        <div><label>How much do you want to sell?</label>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            <button class="opt" onclick="pick(this);sellAmt=2062">25%</button><button class="opt sel" onclick="pick(this);sellAmt=4124">50%</button><button class="opt" onclick="pick(this);sellAmt=8248">All</button>
+          </div></div>
+        <div class="card" style="font-size:14px">
+          <div class="row"><span class="muted">Buyers waiting on this property</span><b>37</b></div>
+          <div class="row" style="margin-top:6px"><span class="muted">Typical time to match</span><b>Under 48 hours</b></div>
+          <div class="row" style="margin-top:6px"><span class="muted">Resale fee</span><b>1%</b></div>
+        </div>
+        <div id="sold" style="display:none" class="card"><div class="row"><b>Listed ✓</b><span class="pill a">Matching buyers</span></div><p class="muted" style="margin-top:4px">You'll get a notification when it's sold. Money goes to your wallet.</p></div>
+      </div>
+      <div class="foot"><button class="btn" id="sellBtn" onclick="sell()">List for sale</button></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script src="../assets/proto.js"></script>
+<script>
+  let a=5000, sellAmt=4124, verified=false;
+  function upd(){a=+document.getElementById('rng').value;
+    document.getElementById('amt').textContent=aed(a);
+    document.getElementById('own').textContent=(a/1450000*100).toFixed(2)+'% of the property';
+    const yr=a*0.072;document.getElementById('mo').textContent=aed(yr/12);document.getElementById('yr').textContent=aed(yr);
+    document.getElementById('fee').textContent=aed(a*0.015);document.getElementById('pay').textContent=aed(a*1.015);}
+  function kyc(){const b=document.getElementById('kycBtn');
+    if(verified){toast('Payment of '+aed(a*1.015)+' confirmed');
+      document.getElementById('newHold').textContent=aed(a)+' · first rent in Feb';document.getElementById('pv').textContent=aed(8000+a);go(4);return}
+    b.textContent='Waiting for approval in UAE PASS…';b.disabled=true;
+    setTimeout(()=>{verified=true;document.getElementById('kycDone').style.display='block';b.disabled=false;b.className='btn';b.textContent='Pay '+aed(a*1.015)},1100);}
+  function sell(){document.getElementById('sold').style.display='block';
+    document.querySelector('#sold p').textContent='Listed '+aed(sellAmt)+'. You\'ll get a notification when it\'s sold, and the money goes to your wallet.';
+    const b=document.getElementById('sellBtn');b.textContent='Restart demo';b.onclick=()=>{location.reload()};}
+  upd();
+</script>
+</body>
+</html>

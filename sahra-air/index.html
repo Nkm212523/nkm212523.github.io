@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahra Air — Disruption Rebooking Prototype | Nabeel Munir</title>
+<meta name="description" content="Concept prototype: self-service rebooking when a flight is cancelled. By Nabeel Munir, Senior Product Manager.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+<style>
+  :root{--brand:#9F1239;--brand-d:#881337;--brand-l:#FFE4E6;--sand:#C2A878}
+  .lock{background:linear-gradient(180deg,#1E1B2E,#3B2F4A);color:#fff;flex:1;padding:40px 18px;display:flex;flex-direction:column;align-items:center}
+  .lock .time{font-size:64px;font-weight:300;letter-spacing:-.02em}
+  .lock .date{font-size:15px;opacity:.8;margin-bottom:40px}
+  .notif{background:rgba(255,255,255,.92);color:var(--ink);border-radius:18px;padding:14px;width:100%;cursor:pointer;text-align:left;border:none;font:inherit;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .notif .row{font-size:12px;color:var(--muted)}
+  .app-ic{width:22px;height:22px;border-radius:6px;background:var(--brand);color:#fff;display:inline-grid;place-items:center;font-size:12px;font-weight:800;margin-right:6px}
+  .flight{display:flex;justify-content:space-between;align-items:center}
+  .flight .city b{font-size:24px;display:block;letter-spacing:-.02em}
+  .flight .line{flex:1;margin:0 12px;border-top:2px dashed #CBD5E1;position:relative}
+  .flight .line::after{content:"✈";position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:#fff;padding:0 4px;color:var(--brand)}
+  .alert{background:var(--brand-l);border:1px solid #FECDD3;border-radius:14px;padding:14px;color:var(--brand-d);font-size:14px}
+  .seatmap{display:grid;grid-template-columns:repeat(3,1fr) 18px repeat(3,1fr);gap:6px;margin-top:10px}
+  .seat{height:30px;border-radius:6px;background:#E2E8F0;border:none;font-size:10px;font-weight:700;color:var(--muted);cursor:pointer}
+  .seat.free{background:#fff;border:1.5px solid #CBD5E1}
+  .seat.mine{background:var(--brand);color:#fff;border:none}
+  .bp{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+  .bp .top{background:var(--brand);color:#fff;padding:16px}
+  .bp .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px;font-size:13px}
+  .bp .grid b{display:block;font-size:16px}
+  .barcode{height:56px;margin:0 16px 16px;background:repeating-linear-gradient(90deg,#0F172A 0 2px,#fff 2px 4px,#0F172A 4px 7px,#fff 7px 9px)}
+  .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi b{display:block;font-size:22px;letter-spacing:-.02em}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="side">
+    <p class="kicker">Concept prototype · Airline / Travel</p>
+    <h1>Sahra Air: rebook a cancelled flight in under 60 seconds.</h1>
+    <p class="lead">When a flight is cancelled, hundreds of passengers hit the transfer desk and call centre at once. This flow sends each passenger rebooking options that are already held for them, before they even reach the queue.</p>
+    <div class="brief">
+      <div><b>Problem</b>Disruptions cause long queues, angry passengers and call-centre spikes, and the best seats on alternative flights go to whoever gets through first.</div>
+      <div><b>Users</b>Disrupted passengers (economy &amp; frequent flyers) · airline operations control</div>
+      <div><b>North-star metric</b>% of disrupted passengers who rebook themselves within 30 minutes</div>
+      <div><b>Key bets</b>Hold seats automatically before notifying · options ranked by the passenger's own priorities · vouchers issued automatically</div>
+      <div><b>Built on</b>My logistics product work at Daraz: when things break at scale, automation and clear choices beat queues</div>
+    </div>
+    <div class="links"><a class="b" href="../#prototypes">← All prototypes</a></div>
+    <ol class="steps" id="steps">
+      <li data-s="0"><b>1</b>Proactive push notification</li>
+      <li data-s="1"><b>2</b>Pre-held rebooking options</li>
+      <li data-s="2"><b>3</b>Keep your seat preference</li>
+      <li data-s="3"><b>4</b>Vouchers &amp; care, automatically</li>
+      <li data-s="4"><b>5</b>New boarding pass</li>
+      <li data-s="5"><b>6</b>Ops view: disruption recovered</li>
+    </ol>
+    <p class="note">Fictional airline by <b>Nabeel Munir</b>. Flights, policies and numbers are made up, and real compensation rules vary by airline and country.</p>
+  </div>
+
+  <div class="phone">
+    <div class="status" style="background:#1E1B2E;color:#fff"><span>11:02</span><span>●●● 5G ▮</span></div>
+
+    <section class="screen on" id="s0">
+      <div class="lock">
+        <div class="time">11:02</div><div class="date">Friday, 15 January</div>
+        <button class="notif" onclick="go(1)">
+          <div class="row"><span><span class="app-ic">S</span>SAHRA AIR</span><span>now</span></div>
+          <b style="display:block;margin:6px 0 2px">SH 412 to London is cancelled</b>
+          <span style="font-size:14px">We're sorry. We've already held 3 new options for you. Tap to choose; it takes under a minute.</span>
+        </button>
+        <p style="margin-top:auto;font-size:13px;opacity:.7">Tap the notification</p>
+      </div>
+    </section>
+
+    <section class="screen" id="s1">
+      <div class="bar"><h2>Choose your new flight</h2><span class="pill r">SH 412 cancelled</span></div>
+      <div class="body">
+        <div class="alert"><b>Why:</b> technical issue with the aircraft. Your seats on the options below are <b>held for 20 minutes</b>, ahead of the transfer desk queue.</div>
+        <div style="display:grid;gap:10px">
+          <button class="opt sel" onclick="pick(this);opt=0">
+            <div class="row"><b>Today · SH 416</b><span class="pill g">Best match</span></div>
+            <div class="row muted" style="margin-top:4px"><span>Departs 19:05 · arrives 23:10</span><span>Direct</span></div>
+            <div class="muted" style="margin-top:4px">Aisle seat available · lounge access while you wait</div>
+          </button>
+          <button class="opt" onclick="pick(this);opt=1">
+            <div class="row"><b>Tomorrow · SH 410</b><span class="pill b">+ Hotel</span></div>
+            <div class="row muted" style="margin-top:4px"><span>Departs 08:10 · arrives 12:15</span><span>Direct</span></div>
+            <div class="muted" style="margin-top:4px">Hotel near DXB, transfers and meals included</div>
+          </button>
+          <button class="opt" onclick="pick(this);opt=2">
+            <div class="row"><b>Today · partner via MUC</b><span class="pill a">1 stop</span></div>
+            <div class="row muted" style="margin-top:4px"><span>Departs 15:40 · arrives 21:40</span><span>Earliest arrival</span></div>
+            <div class="muted" style="margin-top:4px">Bag transferred automatically</div>
+          </button>
+        </div>
+        <button class="btn sec" onclick="toast('Refund to original payment: 5–7 days')" style="font-size:14px">I don't want to travel: refund instead</button>
+      </div>
+      <div class="foot"><button class="btn" onclick="toSeat()">Continue</button></div>
+    </section>
+
+    <section class="screen" id="s2">
+      <div class="bar"><button class="back" onclick="go(1)">‹</button><h2>Your seat</h2><span class="muted" id="seatFl">SH 416</span></div>
+      <div class="body">
+        <div class="card"><div class="row"><span class="muted">We kept your preference</span><b>Aisle · 23C</b></div>
+          <p class="muted" style="margin-top:6px">Travelling with others on your booking? They're seated together automatically.</p></div>
+        <div class="card">
+          <div class="row muted" style="font-size:11px"><span>A B C</span><span>D E F</span></div>
+          <div class="seatmap" id="seatmap"></div>
+        </div>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(3)">Confirm seat</button></div>
+    </section>
+
+    <section class="screen" id="s3">
+      <div class="bar"><button class="back" onclick="go(2)">‹</button><h2>While you wait</h2></div>
+      <div class="body">
+        <p class="muted">Added to your wallet automatically. No forms, no queues.</p>
+        <div class="card" id="care"></div>
+        <div class="card">
+          <div class="row"><b style="font-size:14px">Your bag</b><span class="pill g">Re-tagged ✓</span></div>
+          <p class="muted" style="margin-top:6px">Your checked bag moves to your new flight automatically. You don't need to collect it.</p>
+        </div>
+        <div class="card">
+          <div class="row"><b style="font-size:14px">Miles goodwill</b><span class="pill b">+5,000</span></div>
+          <p class="muted" style="margin-top:6px">Added to your loyalty account as an apology.</p>
+        </div>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(4)">Get new boarding pass</button></div>
+    </section>
+
+    <section class="screen" id="s4">
+      <div class="bar"><h2>You're rebooked ✓</h2></div>
+      <div class="body">
+        <div class="bp">
+          <div class="top"><div class="row"><b>SAHRA AIR</b><span id="bpFl">SH 416</span></div>
+            <div class="flight" style="margin-top:12px;color:#fff"><div class="city"><b>DXB</b><span style="font-size:12px;opacity:.8">Dubai</span></div><div class="line" style="border-color:rgba(255,255,255,.5)"></div><div class="city" style="text-align:right"><b>LHR</b><span style="font-size:12px;opacity:.8">London</span></div></div></div>
+          <div class="grid"><div><span class="muted">Date</span><b id="bpDate">15 Jan</b></div><div><span class="muted">Boards</span><b id="bpTime">18:20</b></div><div><span class="muted">Seat</span><b id="bpSeat">23C</b></div>
+            <div><span class="muted">Gate</span><b>B14</b></div><div><span class="muted">Class</span><b>Economy</b></div><div><span class="muted">Zone</span><b>3</b></div></div>
+          <div class="barcode"></div>
+        </div>
+        <p class="muted" style="text-align:center">Added to Apple Wallet · Itinerary emailed</p>
+        <div class="card"><div class="row"><span class="muted">Time to rebook</span><b>48 seconds</b></div></div>
+      </div>
+      <div class="foot"><button class="btn sec" onclick="go(5)">Switch to operations view →</button></div>
+    </section>
+
+    <section class="screen" id="s5">
+      <div class="bar"><button class="back" onclick="go(4)">‹</button><h2>Ops Control · SH 412</h2><span class="pill r">Cancelled</span></div>
+      <div class="body">
+        <div class="kpi">
+          <div><span class="muted">Passengers affected</span><b>286</b></div>
+          <div><span class="muted">Self-rebooked</span><b style="color:var(--green)">71%</b></div>
+          <div><span class="muted">Median time to rebook</span><b>52 sec</b></div>
+          <div><span class="muted">Waiting at transfer desk</span><b>23</b></div>
+        </div>
+        <div class="card">
+          <b style="font-size:14px">Where passengers went</b>
+          <div style="margin-top:10px;display:grid;gap:8px;font-size:13px">
+            <div><div class="row"><span>SH 416 tonight</span><b>142</b></div><div class="progress"><i style="width:70%"></i></div></div>
+            <div><div class="row"><span>SH 410 + hotel</span><b>38</b></div><div class="progress"><i style="width:19%"></i></div></div>
+            <div><div class="row"><span>Partner via MUC</span><b>23</b></div><div class="progress"><i style="width:11%"></i></div></div>
+          </div>
+        </div>
+        <div class="card"><div class="row"><span class="muted">Call-centre contacts vs. a typical cancellation</span><b style="color:var(--green)">−64%</b></div></div>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(0)">Restart demo</button></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script src="../assets/proto.js"></script>
+<script>
+  let opt=0, seat='23C';
+  const flights=[['SH 416','15 Jan','18:20'],['SH 410','16 Jan','07:25'],['LH 963 + partner','15 Jan','14:55']];
+  function toSeat(){
+    document.getElementById('seatFl').textContent=flights[opt][0];
+    const m=document.getElementById('seatmap');m.innerHTML='';
+    const taken=[0,1,3,5,6,8,9,13,14,16,17,19];
+    for(let r=0;r<5;r++){for(let c=0;c<6;c++){
+      if(c===3)m.insertAdjacentHTML('beforeend','<span style="font-size:10px;color:#94A3B8;text-align:center;line-height:30px">'+(21+r)+'</span>');
+      const id=(21+r)+'ABCDEF'[c], i=r*6+c, mine=id===seat;
+      m.insertAdjacentHTML('beforeend','<button class="seat '+(mine?'mine':taken.includes(i)?'':'free')+'" data-id="'+id+'" '+(taken.includes(i)&&!mine?'disabled':'')+' onclick="chooseSeat(this)">'+id+'</button>');
+    }}
+    go(2);
+  }
+  function chooseSeat(b){if(b.disabled)return;document.querySelectorAll('.seat.mine').forEach(s=>s.className='seat free');b.className='seat mine';seat=b.dataset.id;
+    document.querySelector('#s2 .card b').textContent=('ABEF'.includes(seat.slice(-1))?(seat.endsWith('A')||seat.endsWith('F')?'Window':'Middle'):'Aisle')+' · '+seat}
+  const _go=go; go=function(n){
+    if(n===3){document.getElementById('care').innerHTML = opt===1
+      ? '<div class="row"><b style="font-size:14px">Hotel tonight</b><span class="pill g">Booked</span></div><p class="muted" style="margin-top:6px">Airport hotel · shuttle from Terminal 3 every 20 min · dinner &amp; breakfast included</p>'
+      : '<div class="row"><b style="font-size:14px">Meal voucher</b><span class="pill g">AED 75</span></div><p class="muted" style="margin-top:6px">Use at any airside restaurant · scan the QR in your wallet</p><div class="row" style="margin-top:10px"><b style="font-size:14px">Lounge access</b><span class="pill g">Until boarding</span></div>';}
+    if(n===4){const f=flights[opt];document.getElementById('bpFl').textContent=f[0];document.getElementById('bpDate').textContent=f[1];document.getElementById('bpTime').textContent=f[2];document.getElementById('bpSeat').textContent=seat;}
+    const st=document.querySelector('.status');st.style.background=n===0?'#1E1B2E':'#fff';st.style.color=n===0?'#fff':'var(--ink)';
+    _go(n);
+  };
+</script>
+</body>
+</html>

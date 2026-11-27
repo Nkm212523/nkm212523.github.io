@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mizan AI — SME Finance Copilot Prototype | Nabeel Munir</title>
+<meta name="description" content="Concept prototype: AI finance copilot that lets SME owners ask their business data questions and take approved actions. By Nabeel Munir, Senior Product Manager.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+<style>
+  :root{--brand:#4D7C0F;--brand-d:#3F6212;--brand-l:#ECFCCB}
+  .hello{padding:22px 18px 6px}
+  .hello h2{font-size:24px;letter-spacing:-.02em}
+  .spark{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:8px}
+  .spark i{flex:1;background:var(--brand-l);border-radius:3px 3px 0 0}
+  .spark i.f{background:repeating-linear-gradient(45deg,#D9F99D 0 4px,#fff 4px 7px);border:1px dashed var(--brand)}
+  .spark i.low{background:#FECACA}
+  .approve{border:1.5px solid var(--brand);border-radius:12px;padding:10px;margin-top:8px;background:#F7FEE7}
+  .approve .row button{flex:1;padding:9px;border-radius:9px;font:700 13px Inter,sans-serif;cursor:pointer;border:none}
+  .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi b{display:block;font-size:22px;letter-spacing:-.02em}
+  .princ{display:grid;gap:8px;font-size:14px}
+  .princ div{display:flex;gap:10px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="side">
+    <p class="kicker">Concept prototype · AI / LLM product · Fintech</p>
+    <h1>Mizan AI: ask your business anything, then act on the answer.</h1>
+    <p class="lead">SME owners have the data (invoices, bank feeds, expenses) but not the time or finance skills to read it. Mizan answers plain-English questions with sources you can check, makes forecasts with its assumptions shown, and takes actions only after the owner approves them.</p>
+    <div class="brief">
+      <div><b>Problem</b>Owners make cash decisions (hiring, stock, chasing payments) on gut feel because dashboards are hard to read and accountants answer monthly.</div>
+      <div><b>Users</b>Owner-operators of UAE SMEs (5–50 staff) · their bookkeepers</div>
+      <div><b>North-star metric</b>Weekly active owners who take at least one action from an answer</div>
+      <div><b>Trust design</b>Every number links to its source · forecasts show their assumptions · nothing is sent or paid without approval</div>
+      <div><b>Builds on</b>My Fawtar concept (invoice data) and B2B SaaS &amp; ERP work at Onov8. AI is most valuable sitting on top of data you already have.</div>
+    </div>
+    <div class="links"><a class="b" href="../#prototypes">← All prototypes</a><a class="b" href="../fawtar/">Related: Fawtar →</a></div>
+    <ol class="steps" id="steps">
+      <li data-s="0"><b>1</b>Ask in plain English</li>
+      <li data-s="1"><b>2</b>PM view: trust &amp; usage metrics</li>
+    </ol>
+    <p class="note">Fictional product by <b>Nabeel Munir</b>. Answers are scripted to show the design; no live AI model or bank data is connected.</p>
+  </div>
+
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+
+    <section class="screen on" id="s0">
+      <div class="bar"><b style="font-size:17px;color:var(--brand);flex:1">◐ Mizan</b><span class="muted">Al Noor Trading</span></div>
+      <div class="chat">
+        <div class="hello"><div class="muted">Good morning, Rashid</div><h2>Cash today: AED 212,400</h2>
+          <div class="muted" style="margin-top:4px">Ask me about cash, customers, costs or "what if".</div></div>
+      </div>
+      <div class="chips" id="ch">
+        <button class="chip" onclick="ask(0,this)">Who owes me the most?</button>
+        <button class="chip" onclick="ask(1,this)">Can I afford to hire one more salesperson?</button>
+        <button class="chip" onclick="ask(2,this)">Why did profit drop in October?</button>
+      </div>
+    </section>
+
+    <section class="screen" id="s1">
+      <div class="bar"><button class="back" onclick="go(0)">‹</button><h2>Mizan · Product metrics</h2></div>
+      <div class="body">
+        <div class="kpi">
+          <div><span class="muted">Owners acting weekly</span><b>42%</b><span class="pill g">North star</span></div>
+          <div><span class="muted">Answers with sources</span><b>100%</b><span class="pill g">Required</span></div>
+          <div><span class="muted">👍 rate on answers</span><b>86%</b></div>
+          <div><span class="muted">Actions approved vs. suggested</span><b>71%</b></div>
+        </div>
+        <div class="card"><b style="font-size:14px">Trust principles (product rules)</b>
+          <div class="princ" style="margin-top:8px">
+            <div>🔗 <span>No number without a source the owner can tap</span></div>
+            <div>🧮 <span>Calculations run in code, not in the language model</span></div>
+            <div>✋ <span>Sending, paying and deleting always need approval</span></div>
+            <div>🤷 <span>"I don't know" beats a confident guess. Answers below the confidence threshold are refused</span></div>
+          </div></div>
+        <div class="card"><div class="row"><span class="muted">Most-asked topic</span><b>Overdue customers (34%)</b></div></div>
+      </div>
+      <div class="foot"><button class="btn" onclick="location.reload()">Restart demo</button></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script src="../assets/proto.js"></script>
+<script>
+  let asked=0;
+  const A=[
+    ()=>[[400,'typing'],[600,'tool','📒 Read 41 open invoices'],[400,'typing'],
+      [900,'a','Your top 3 overdue customers owe <b>AED 46,800</b> in total:<table class="mini"><tr><td>Marina Interiors FZ-LLC · 52 days</td><td>AED 21,300</td></tr><tr><td>Gulf Build Materials · 34 days</td><td>AED 15,800</td></tr><tr><td>Oasis Events · 18 days</td><td>AED 9,700</td></tr></table><span class="src">INV-1019</span><span class="src">INV-1027</span><span class="src">INV-1041</span>'],
+      [700,'a','Marina Interiors usually pays about 2 weeks after a reminder. Want me to send all three a polite WhatsApp reminder with a pay-link?<div class="approve" id="ap"><div class="row" style="gap:8px"><button style="background:var(--brand);color:#fff" onclick="approve()">Approve &amp; send 3</button><button style="background:#fff;border:1.5px solid var(--line)" onclick="toast(\'Opened draft for editing\')">Edit first</button></div></div>']],
+    ()=>[[400,'typing'],[600,'tool','📈 Projected 6 months of cash flow'],[400,'tool','🧮 Added salary AED 9,000 + visa costs AED 7,500 one-off'],[400,'typing'],
+      [900,'a','<b>Yes, but it\'s tight in March.</b> With the hire, your cash stays above your AED 50k safety buffer every month except March, when it dips to <b>AED 38k</b> (quarterly rent + VAT payment).<div class="spark"><i style="height:80%"></i><i style="height:72%"></i><i style="height:64%"></i><i class="low" style="height:30%"></i><i class="f" style="height:52%"></i><i class="f" style="height:60%"></i></div><div class="row muted" style="font-size:11px"><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span></div>'],
+      [700,'a','<b>Assumptions</b> (tap to change): sales grow 4%/month based on your last 6 months · new hire adds AED 0 revenue for the first 3 months · customers keep paying in 41 days on average.<br>💡 Collecting the AED 46,800 overdue would remove the March dip.']],
+    ()=>[[400,'typing'],[600,'tool','📊 Compared Oct vs Sep profit & loss'],[400,'typing'],
+      [900,'a','October profit fell <b>AED 18,200 (−27%)</b>. Two things explain 90% of it:<br><br>1️⃣ <b>Freight costs up AED 11,400</b>: 3 urgent air shipments instead of sea freight <span class="src">Bills DHL-552, 553, 561</span><br>2️⃣ <b>Margin down on Gulf Build order</b>: sold at 9% margin vs your usual 22% <span class="src">INV-1027</span><br><br>Sales themselves were flat (−2%).'],
+      [700,'a','Want me to flag any future quote under 15% margin before it\'s sent?<div class="approve"><div class="row" style="gap:8px"><button style="background:var(--brand);color:#fff" onclick="toast(\'Rule created: alert on margin below 15%\')">Create alert</button><button style="background:#fff;border:1.5px solid var(--line)" onclick="toast(\'No problem\')">Not now</button></div></div>']]
+  ];
+  function ask(i,btn){btn.remove();say('u',btn.textContent);play(A[i](),()=>{asked++;
+    if(!document.querySelector('#ch .chip')||asked>=2){if(!document.getElementById('pmChip'))document.getElementById('ch').insertAdjacentHTML('beforeend','<button class="chip" id="pmChip" style="border-color:var(--ink);color:var(--ink)" onclick="go(1)">Switch to PM view →</button>')}});}
+  function approve(){const a=document.getElementById('ap');a.innerHTML='<b style="color:var(--green)">✓ 3 reminders sent</b> <span class="muted">· I\'ll tell you when someone pays</span>';toast('Reminders sent with pay-links')}
+  setTimeout(()=>toast('Tap a question to ask Mizan'),600);
+</script>
+</body>
+</html>

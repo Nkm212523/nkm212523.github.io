@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Souqly Seller — Mega Sale Campaign Prototype | Nabeel Munir</title>
+<meta name="description" content="Concept prototype: seller app for joining an 11.11 mega sale, with eligibility checks, discount impact modelling and multi-warehouse stock planning. By Nabeel Munir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+<style>
+  :root{--brand:#4338CA;--brand-d:#3730A3;--brand-l:#E0E7FF;--orange:#EA580C}
+  .banner{background:linear-gradient(135deg,#EA580C,#C2410C);color:#fff;border-radius:16px;padding:18px}
+  .banner .muted{color:#FFEDD5}
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+  .kpi b{display:block;font-size:17px}
+  .kpi span{font-size:11px;color:var(--muted)}
+  .req{display:flex;gap:10px;font-size:14px;padding:5px 0}
+  .prod{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .prod:last-child{border:none}
+  .chk{width:22px;height:22px;accent-color:var(--brand);padding:0;flex:none}
+  .warn{background:#FEF3C7;border-radius:10px;padding:8px 10px;font-size:12px;color:#92400E;margin-top:6px}
+  input[type=range]{padding:0;border:none;accent-color:var(--brand);height:28px}
+  .split{display:flex;height:14px;border-radius:999px;overflow:hidden;margin-top:8px}
+  .split i{display:block;height:100%}
+  .live{display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px;color:var(--red)}
+  .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:p 1s infinite}
+  @keyframes p{50%{opacity:.2}}
+  .chart{display:flex;gap:4px;align-items:flex-end;height:90px;margin-top:10px}
+  .chart div{flex:1;background:var(--brand-l);border-radius:4px 4px 0 0}
+  .chart div.h{background:var(--brand)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="side">
+    <p class="kicker">Concept prototype · E-Commerce (seller / B2B)</p>
+    <h1>Souqly Seller: join the 11.11 mega sale in 3 minutes, with no guesswork.</h1>
+    <p class="lead">Mega sales make or break a marketplace's year, but sellers enrol late, pick the wrong products, set unprofitable discounts and run out of stock on day one. This app guides each seller to a campaign plan that is both profitable and ready to ship.</p>
+    <div class="brief">
+      <div><b>Problem</b>Low and late campaign enrolment, discounts that hurt seller margins, and items going out of stock in the first hours of the sale.</div>
+      <div><b>Users</b>SME marketplace sellers (5–500 products) · the marketplace's campaign &amp; seller-success teams</div>
+      <div><b>North-star metric</b>Gross sales from enrolled products during the event (guardrails: out-of-stock rate and cancellations)</div>
+      <div><b>Key bets</b>Eligibility explained with one-tap fixes · discount impact shown before committing · stock recommendations split by warehouse</div>
+      <div><b>Built on</b>Running the 11.11 Voucher Firework program across 4 markets at Daraz, Seller Center tooling, and multi-warehouse fulfilment that cut lead times by 1.4 days</div>
+    </div>
+    <div class="links"><a class="b" href="../#prototypes">← All prototypes</a><a class="b" href="../souqly/">Shopper side →</a></div>
+    <ol class="steps" id="steps">
+      <li data-s="0"><b>1</b>Seller home: campaign invite</li>
+      <li data-s="1"><b>2</b>Campaign rules &amp; benefits</li>
+      <li data-s="2"><b>3</b>Pick eligible products</li>
+      <li data-s="3"><b>4</b>Set discount, see impact</li>
+      <li data-s="4"><b>5</b>Stock plan by warehouse</li>
+      <li data-s="5"><b>6</b>Event day: live dashboard</li>
+    </ol>
+    <p class="note">Fictional marketplace by <b>Nabeel Munir</b>. The seller, products and forecasts are made up.</p>
+  </div>
+
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+
+    <section class="screen on" id="s0">
+      <div class="bar"><h2>Souqly <span style="color:var(--brand)">Seller</span></h2><span class="muted">TechNest UAE</span></div>
+      <div class="body">
+        <div class="banner">
+          <div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.08em">YOU'RE INVITED</div>
+          <b style="font-size:22px;display:block;margin:4px 0">11.11 Mega Sale</b>
+          <div class="muted">11–13 Nov · Registration closes in <b style="color:#fff">3 days</b></div>
+          <div style="margin-top:10px;font-size:13px">Last year, sellers like you sold <b>4.2×</b> their normal daily sales during 11.11</div>
+        </div>
+        <div class="kpi"><div><b>AED 38k</b><span>Sales (30d)</span></div><div><b>4.7★</b><span>Rating</span></div><div><b>96%</b><span>Ship on time</span></div></div>
+        <div class="card"><div class="row"><b style="font-size:14px">To-do</b><span class="pill a">2</span></div>
+          <div class="row" style="margin-top:8px;font-size:14px"><span>Join 11.11 Mega Sale</span><span class="pill r">3 days</span></div>
+          <div class="row" style="margin-top:6px;font-size:14px"><span>Reply to 2 customer questions</span><span class="muted">›</span></div></div>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(1)">Join 11.11</button></div>
+    </section>
+
+    <section class="screen" id="s1">
+      <div class="bar"><button class="back" onclick="go(0)">‹</button><h2>11.11 Mega Sale</h2></div>
+      <div class="body">
+        <div class="card"><b style="font-size:14px">What you get</b>
+          <div class="req">🏠 <span>Homepage &amp; app placement during the event</span></div>
+          <div class="req">🏷️ <span>Platform-funded vouchers stacked on your discount</span></div>
+          <div class="req">🚚 <span>Free shipping co-funded 50/50</span></div></div>
+        <div class="card"><b style="font-size:14px">Requirements per product</b>
+          <div class="req">✓ <span>At least <b>15% off</b> your lowest price in the last 30 days</span></div>
+          <div class="req">✓ <span>At least <b>20 units</b> in stock</span></div>
+          <div class="req">✓ <span>Product rating of 4.0★ or higher (or new)</span></div></div>
+        <p class="muted">The rule is based on the lowest price in the last 30 days, so customers get real discounts and trust in the event stays high.</p>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(2)">Choose products</button></div>
+    </section>
+
+    <section class="screen" id="s2">
+      <div class="bar"><button class="back" onclick="go(1)">‹</button><h2>Choose products</h2><span class="muted" id="selCnt">2 selected</span></div>
+      <div class="body">
+        <div class="card" style="padding:4px 16px">
+          <div class="prod"><input type="checkbox" class="chk" checked onchange="cnt()"><div class="thumb">🎧</div><div style="flex:1"><b style="font-size:14px">NC headphones</b><div class="muted">AED 229 · 140 in stock</div></div><span class="pill g">Eligible</span></div>
+          <div class="prod"><input type="checkbox" class="chk" checked onchange="cnt()"><div class="thumb">⌚</div><div style="flex:1"><b style="font-size:14px">Smartwatch S2</b><div class="muted">AED 399 · 64 in stock</div></div><span class="pill g">Eligible</span></div>
+          <div class="prod" style="flex-wrap:wrap"><input type="checkbox" class="chk" id="pb" disabled onchange="cnt()"><div class="thumb">🔋</div><div style="flex:1"><b style="font-size:14px">Power bank 20k</b><div class="muted" id="pbStock">AED 119 · 8 in stock</div></div><span class="pill r" id="pbPill">Low stock</span>
+            <div class="warn" style="width:100%" id="pbWarn">Needs 20+ units. You have 120 more at your supplier. <a href="#" onclick="fixStock();return false" style="color:#92400E;font-weight:700">Create inbound shipment →</a></div></div>
+          <div class="prod"><input type="checkbox" class="chk" onchange="cnt()"><div class="thumb">🖱️</div><div style="flex:1"><b style="font-size:14px">Wireless mouse</b><div class="muted">AED 59 · 210 in stock</div></div><span class="pill g">Eligible</span></div>
+        </div>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(3)">Set discounts</button></div>
+    </section>
+
+    <section class="screen" id="s3">
+      <div class="bar"><button class="back" onclick="go(2)">‹</button><h2>Discount · NC headphones</h2></div>
+      <div class="body">
+        <div class="card"><div class="row"><span class="muted">Lowest price, last 30 days</span><b>AED 229</b></div><div class="row" style="margin-top:4px"><span class="muted">Your cost per unit</span><b>AED 118</b></div></div>
+        <div style="text-align:center"><div class="hero-num" id="dPct">26% off</div><div class="muted" id="dPrice">Sale price AED 169</div></div>
+        <input type="range" id="dr" min="15" max="45" value="26" oninput="disc()">
+        <div class="row muted"><span>15% (minimum)</span><span>45%</span></div>
+        <div class="card" id="impact"></div>
+        <div class="warn" id="dWarn" style="display:none"></div>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(4)">Next: stock plan</button></div>
+    </section>
+
+    <section class="screen" id="s4">
+      <div class="bar"><button class="back" onclick="go(3)">‹</button><h2>Stock plan</h2></div>
+      <div class="body">
+        <p class="muted">Based on your discount and last year's 11.11 demand in similar products.</p>
+        <div class="card">
+          <div class="row"><b style="font-size:14px">NC headphones</b><span id="ncPill" class="pill g">Covered</span></div>
+          <div class="row" style="margin-top:6px"><span class="muted" id="fc">Forecast: 120 units</span><b>You have 140 units</b></div>
+          <div class="split"><i style="width:65%;background:var(--brand)"></i><i style="width:35%;background:#A5B4FC"></i></div>
+          <div class="row muted" style="margin-top:6px;font-size:12px"><span>■ Dubai warehouse 65%</span><span>■ Abu Dhabi 35%</span></div>
+          <p class="muted" style="margin-top:8px">Splitting stock across two warehouses brings Abu Dhabi orders to next-day delivery.</p>
+        </div>
+        <div class="card"><div class="row"><b style="font-size:14px">Smartwatch S2</b><span class="pill a">Send 30 more</span></div>
+          <p class="muted" style="margin-top:6px">Forecast is 85 units but you have 64. Without a top-up, you risk selling out on day 1.</p></div>
+        <label style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" class="chk" checked> Book warehouse delivery slot for 6 Nov</label>
+      </div>
+      <div class="foot"><button class="btn" onclick="submitC()">Submit to 11.11</button></div>
+    </section>
+
+    <section class="screen" id="s5">
+      <div class="bar"><h2>11.11 · Day 1</h2><span class="live">LIVE</span></div>
+      <div class="body">
+        <div class="card"><div class="muted">Sales today</div><div class="hero-num" id="live">AED 41,280</div><div class="muted">4.6× a normal day · 248 orders</div>
+          <div class="chart"><div style="height:20%"></div><div style="height:35%"></div><div style="height:30%"></div><div style="height:55%"></div><div style="height:48%"></div><div class="h" style="height:92%"></div><div class="h" style="height:80%"></div><div class="h" style="height:70%"></div></div></div>
+        <div class="card"><div class="row"><b style="font-size:14px">⌚ Smartwatch S2</b><span class="pill r">12 left</span></div>
+          <p class="muted" style="margin-top:4px">Selling 9 per hour · sells out in ~1.5 hours</p>
+          <button class="btn sec" style="margin-top:8px;padding:10px;font-size:14px" onclick="toast('Moved 20 units from Abu Dhabi to Dubai ✓')">Rebalance from Abu Dhabi (20 units)</button></div>
+      </div>
+      <div class="foot"><button class="btn" onclick="location.reload()">Restart demo</button></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script src="../assets/proto.js"></script>
+<script>
+  function cnt(){document.getElementById('selCnt').textContent=document.querySelectorAll('#s2 .chk:checked').length+' selected'}
+  function fixStock(){document.getElementById('pb').disabled=false;document.getElementById('pb').checked=true;
+    document.getElementById('pbPill').textContent='Eligible';document.getElementById('pbPill').className='pill g';
+    document.getElementById('pbStock').textContent='AED 119 · 8 + 120 inbound';
+    document.getElementById('pbWarn').innerHTML='✓ Inbound shipment created. Arrives at the Dubai warehouse 6 Nov, before the event.';
+    document.getElementById('pbWarn').style.background='#DCFCE7';document.getElementById('pbWarn').style.color='#166534';cnt();toast('Inbound shipment booked');}
+  function disc(){
+    const p=+document.getElementById('dr').value, list=229, cost=118, price=Math.round(list*(1-p/100));
+    const base=4; // normal units/day
+    const units=Math.round(base*3*(1+ (p-10)*0.22)*2.2); // simple elasticity model for a 3-day event
+    const margin=price-cost, profit=units*margin;
+    document.getElementById('dPct').textContent=p+'% off';
+    document.getElementById('dPrice').textContent='Sale price '+aed(price)+' · + platform voucher on top';
+    document.getElementById('impact').innerHTML=
+      '<div class="row"><span class="muted">Forecast units (3 days)</span><b>'+units+'</b></div>'+
+      '<div class="row" style="margin-top:4px"><span class="muted">Margin per unit</span><b style="color:'+(margin<35?'var(--red)':'var(--ink)')+'">'+aed(margin)+'</b></div>'+
+      '<div class="row" style="margin-top:6px;padding-top:8px;border-top:1px solid var(--line)"><b>Forecast gross profit</b><b style="color:var(--green)">'+aed(profit)+'</b></div>'+
+      '<div class="row" style="margin-top:4px"><span class="muted">vs. 3 normal days</span><b>'+aed(base*3*(list-cost))+'</b></div>';
+    const w=document.getElementById('dWarn');
+    if(margin<35){w.style.display='block';w.textContent='Above ~33% off, the extra units no longer make up for the lower margin. Profit peaks around 26–30%.'} else w.style.display='none';
+    document.getElementById('fc').textContent='Forecast: '+units+' units';
+    const pill=document.getElementById('ncPill'); if(units>140){pill.className='pill a';pill.textContent='Send '+(units-140)+' more'}else{pill.className='pill g';pill.textContent='Covered'}
+  }
+  function submitC(){toast('Submitted ✓ Approved in a few minutes');setTimeout(()=>go(5),900)}
+  disc();
+</script>
+</body>
+</html>

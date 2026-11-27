@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nujoom — Loyalty Prototype | Nabeel Munir</title>
+<meta name="description" content="Concept prototype: gamified coalition loyalty app for Dubai's independent merchants. By Nabeel Munir, Senior Product Manager.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+<style>
+  :root{--brand:#6D28D9;--brand-d:#5B21B6;--brand-l:#EDE9FE;--gold:#F59E0B}
+  .wallet{background:linear-gradient(135deg,#6D28D9,#4C1D95);color:#fff;border-radius:18px;padding:20px}
+  .wallet .muted{color:#DDD6FE}
+  .wallet .progress{background:rgba(255,255,255,.2)}
+  .wallet .progress i{background:var(--gold)}
+  .tier{background:rgba(255,255,255,.15);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  .streak{display:flex;gap:6px;margin-top:10px}
+  .streak span{flex:1;height:34px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:16px;border:1.5px dashed #CBD5E1}
+  .streak span.on{background:var(--brand-l);border:1.5px solid var(--brand);}
+  .partner{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .partner:last-child{border:none}
+  .wheel{width:210px;height:210px;border-radius:50%;margin:10px auto;border:8px solid var(--brand-d);
+    background:conic-gradient(#EDE9FE 0 60deg,#FDE68A 0 120deg,#DDD6FE 0 180deg,#FEF3C7 0 240deg,#C4B5FD 0 300deg,#FCD34D 0 360deg);
+    transition:transform 2.2s cubic-bezier(.2,.8,.2,1);position:relative}
+  .pin{width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--ink);margin:0 auto -14px;position:relative;z-index:2}
+  .burst{font-size:44px;font-weight:800;color:var(--brand);text-align:center}
+  .qrbox{width:170px;height:170px;margin:8px auto;border-radius:12px;border:8px solid #fff;outline:1px solid var(--line);
+    background:repeating-conic-gradient(#0F172A 0 25%,#fff 0 50%) 0 0/22px 22px}
+  .rw{display:flex;gap:12px;align-items:center}
+  .bars{display:flex;gap:8px;align-items:flex-end;height:90px;margin-top:10px}
+  .bars div{flex:1;background:var(--brand-l);border-radius:6px 6px 0 0;position:relative}
+  .bars div.hi{background:var(--brand)}
+  .bars span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="side">
+    <p class="kicker">Concept prototype · Loyalty &amp; Gamification</p>
+    <h1>Nujoom: one loyalty wallet for Dubai's independent merchants.</h1>
+    <p class="lead">Chains have loyalty apps; the café, gym and laundry on your street don't. Nujoom is a shared loyalty program that lets small merchants run rewards together, with game mechanics that bring customers back.</p>
+    <div class="brief">
+      <div><b>Problem</b>Independent merchants can't afford their own loyalty program, and customers won't download one app per shop.</div>
+      <div><b>Users</b>Residents who visit local businesses weekly · independent merchants (F&amp;B, fitness, services)</div>
+      <div><b>North-star metric</b>Monthly repeat-visit rate at partner merchants</div>
+      <div><b>Key bets</b>Streaks + weekly challenges drive frequency · merchants fund rewards, so customers cost them little to win back</div>
+      <div><b>Built on</b>My gamified coins program at Daraz (Alibaba Group), linked to in-app games to increase session time and retention</div>
+    </div>
+    <div class="links"><a class="b" href="../#prototypes">← All prototypes</a></div>
+    <ol class="steps" id="steps">
+      <li data-s="0"><b>1</b>Wallet, tier &amp; streak</li>
+      <li data-s="1"><b>2</b>Earn by scanning at checkout</li>
+      <li data-s="2"><b>3</b>Daily spin (gamification)</li>
+      <li data-s="3"><b>4</b>Choose a reward</li>
+      <li data-s="4"><b>5</b>Redeem in store</li>
+      <li data-s="5"><b>6</b>Merchant view: did it work?</li>
+    </ol>
+    <p class="note">Fictional product by <b>Nabeel Munir</b>. Merchants and data are made up.</p>
+  </div>
+
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+
+    <section class="screen on" id="s0">
+      <div class="body">
+        <div class="row"><b style="font-size:20px;color:var(--brand)">✦ Nujoom</b><span class="muted">Hi, Sara</span></div>
+        <div class="wallet">
+          <div class="row"><span class="muted">Your stars</span><span class="tier" id="tierName">SILVER</span></div>
+          <div class="hero-num" id="bal">1,240</div>
+          <div class="muted" style="margin:8px 0 6px" id="tierTxt">760 stars to Gold, which earns 1.5× on every visit</div>
+          <div class="progress"><i id="tierBar" style="width:62%"></i></div>
+        </div>
+        <div class="card">
+          <div class="row"><b style="font-size:14px">November streak</b><span class="pill a" id="stTxt">3 of 5 visits</span></div>
+          <div class="streak" id="streak"><span class="on">☕</span><span class="on">🏋️</span><span class="on">🧺</span><span></span><span></span></div>
+          <p class="muted" style="margin-top:8px">Hit 5 visits this month for <b>+500 bonus stars</b></p>
+        </div>
+        <div class="card" style="padding:6px 16px">
+          <div class="partner"><div class="thumb">☕</div><div style="flex:1"><b style="font-size:14px">Brew Lab</b><div class="muted">Al Quoz · 2× stars this weekend</div></div><span class="pill b">2×</span></div>
+          <div class="partner"><div class="thumb">🏋️</div><div style="flex:1"><b style="font-size:14px">FitHub JLT</b><div class="muted">Cluster D · 0.8 km</div></div></div>
+          <div class="partner"><div class="thumb">🥙</div><div style="flex:1"><b style="font-size:14px">Zaatar Corner</b><div class="muted">New partner · 300 bonus on first visit</div></div><span class="pill g">NEW</span></div>
+        </div>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(1)">Scan to earn</button></div>
+    </section>
+
+    <section class="screen" id="s1">
+      <div class="bar"><button class="back" onclick="go(0)">‹</button><h2>Scanned ✓</h2></div>
+      <div class="body center" style="display:flex">
+        <div class="thumb" style="width:72px;height:72px;font-size:34px;margin-top:10px">☕</div>
+        <div class="muted">Brew Lab, Al Quoz · bill AED 48</div>
+        <div class="burst">+96 ✦</div>
+        <div class="pill b">Weekend 2× boost applied</div>
+        <div class="card" style="width:100%;text-align:left;margin-top:8px">
+          <div class="row"><span class="muted">Base (1 star per AED 1)</span><b>48</b></div>
+          <div class="row" style="margin-top:4px"><span class="muted">Merchant boost 2×</span><b>+48</b></div>
+          <div class="row" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><b>Streak</b><span class="pill a">4 of 5 visits 🔥</span></div>
+        </div>
+        <p class="muted">One more visit this month unlocks +500.</p>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(2)">You've earned a spin 🎡</button></div>
+    </section>
+
+    <section class="screen" id="s2">
+      <div class="bar"><button class="back" onclick="go(1)">‹</button><h2>Daily spin</h2></div>
+      <div class="body" style="text-align:center">
+        <p class="muted">One free spin per scan. Rewards are funded by partner merchants.</p>
+        <div class="pin"></div>
+        <div class="wheel" id="wheel"></div>
+        <div id="spinResult" style="min-height:52px"></div>
+      </div>
+      <div class="foot"><button class="btn" id="spinBtn" onclick="spin()">Spin</button></div>
+    </section>
+
+    <section class="screen" id="s3">
+      <div class="bar"><button class="back" onclick="go(0)">‹</button><h2>Rewards</h2><b style="color:var(--brand)" id="bal2">1,436 ✦</b></div>
+      <div class="body">
+        <div style="display:grid;gap:10px">
+          <button class="opt sel" onclick="pick(this);sel=0"><div class="rw"><div class="thumb">☕</div><div style="flex:1"><b>Free flat white</b><div class="muted">Brew Lab · any branch</div></div><b style="color:var(--brand)">400 ✦</b></div></button>
+          <button class="opt" onclick="pick(this);sel=1"><div class="rw"><div class="thumb">🏋️</div><div style="flex:1"><b>Free day pass</b><div class="muted">FitHub JLT</div></div><b style="color:var(--brand)">900 ✦</b></div></button>
+          <button class="opt" onclick="pick(this);sel=2"><div class="rw"><div class="thumb">🎬</div><div style="flex:1"><b>Cinema ticket</b><div class="muted">Partner reward · weekdays</div></div><b style="color:var(--brand)">1,800 ✦</b></div></button>
+        </div>
+        <p class="muted" id="needMore"></p>
+      </div>
+      <div class="foot"><button class="btn" onclick="redeem()">Redeem</button></div>
+    </section>
+
+    <section class="screen" id="s4">
+      <div class="bar"><button class="back" onclick="go(3)">‹</button><h2>Show at counter</h2></div>
+      <div class="body center" style="display:flex">
+        <b style="font-size:18px" id="rwName">Free flat white</b>
+        <div class="muted" id="rwWhere">Brew Lab · any branch</div>
+        <div class="qrbox"></div>
+        <div class="pill a" id="timer">Valid for 10:00</div>
+        <p class="muted" style="max-width:260px">The cashier scans this code. Stars are deducted only once it's scanned, so you can't lose stars by accident.</p>
+      </div>
+      <div class="foot"><button class="btn sec" onclick="go(5)">Switch to merchant view →</button></div>
+    </section>
+
+    <section class="screen" id="s5">
+      <div class="bar"><button class="back" onclick="go(4)">‹</button><h2>Brew Lab · Merchant</h2><span class="pill b">Partner</span></div>
+      <div class="body">
+        <div class="card">
+          <div class="muted">Repeat-visit rate (30 days)</div>
+          <div class="row"><div class="hero-num">41%</div><span class="pill g">+9 pts since joining</span></div>
+          <div class="bars"><div style="height:45%"><span>Jul</span></div><div style="height:52%"><span>Aug</span></div><div style="height:60%"><span>Sep</span></div><div style="height:74%"><span>Oct</span></div><div class="hi" style="height:88%"><span>Nov</span></div></div>
+        </div>
+        <div class="card" style="margin-top:6px">
+          <b style="font-size:14px">Weekend 2× boost campaign</b>
+          <div class="row" style="margin-top:8px"><span class="muted">Visits from Nujoom members</span><b>312</b></div>
+          <div class="row"><span class="muted">Cost of stars funded</span><b>AED 1,180</b></div>
+          <div class="row"><span class="muted">Revenue from those visits</span><b>AED 14,980</b></div>
+          <div class="row" style="margin-top:6px;padding-top:8px;border-top:1px solid var(--line)"><b>Return on campaign</b><b style="color:var(--green)">12.7×</b></div>
+        </div>
+        <button class="btn sec" onclick="toast('Campaign scheduled: Friday–Saturday 2× stars')">Run it again this weekend</button>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(0)">Restart demo</button></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script src="../assets/proto.js"></script>
+<script>
+  let bal=1240, spun=false, sel=0;
+  const rewards=[['Free flat white','Brew Lab · any branch',400],['Free day pass','FitHub JLT',900],['Cinema ticket','Partner reward · weekdays',1800]];
+  const fmt=n=>n.toLocaleString('en-US');
+  function setBal(){document.getElementById('bal').textContent=fmt(bal);document.getElementById('bal2').textContent=fmt(bal)+' ✦';
+    const toGold=Math.max(0,2000-bal);document.getElementById('tierBar').style.width=Math.min(100,bal/20)+'%';
+    document.getElementById('tierTxt').textContent=toGold?fmt(toGold)+' stars to Gold, which earns 1.5× on every visit':'Gold unlocked: 1.5× on every visit';
+    if(!toGold)document.getElementById('tierName').textContent='GOLD ★';}
+  // earning happens when screen 1 is reached
+  const _go=go; go=function(n){ if(n===1&&!window._earned){window._earned=true;bal+=96;setBal();
+      document.querySelectorAll('#streak span')[3].className='on';document.querySelectorAll('#streak span')[3].textContent='☕';
+      document.getElementById('stTxt').textContent='4 of 5 visits';} _go(n); };
+  function spin(){
+    const b=document.getElementById('spinBtn');
+    if(spun){go(3);return}
+    spun=true;b.disabled=true;
+    document.getElementById('wheel').style.transform='rotate('+(360*5+200)+'deg)';
+    setTimeout(()=>{bal+=100;setBal();
+      document.getElementById('spinResult').innerHTML='<div class="burst" style="font-size:30px">+100 ✦</div><div class="muted">Bonus stars from Zaatar Corner</div>';
+      b.disabled=false;b.textContent='See rewards';},2300);
+  }
+  function redeem(){
+    const r=rewards[sel];
+    if(bal<r[2]){document.getElementById('needMore').textContent='You need '+fmt(r[2]-bal)+' more stars. Two more visits at 2× partners would get you there.';toast('Not enough stars yet');return}
+    document.getElementById('rwName').textContent=r[0];document.getElementById('rwWhere').textContent=r[1];
+    go(4);let t=600;clearInterval(window._ti);
+    window._ti=setInterval(()=>{t--;document.getElementById('timer').textContent='Valid for '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(t<=0)clearInterval(window._ti)},1000);
+  }
+  setBal();
+</script>
+</body>
+</html>

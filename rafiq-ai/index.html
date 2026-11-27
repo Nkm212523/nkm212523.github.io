@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafiq AI — Customer Support Agent Prototype | Nabeel Munir</title>
+<meta name="description" content="Concept prototype: AI customer-support agent for e-commerce with tool use, human handoff and an evaluation dashboard. By Nabeel Munir, Senior Product Manager.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+<style>
+  :root{--brand:#0E7490;--brand-d:#155E75;--brand-l:#CFFAFE}
+  .agent{display:flex;align-items:center;gap:10px}
+  .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#06B6D4,#0E7490);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+  .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi b{display:block;font-size:22px;letter-spacing:-.02em}
+  .bar2{display:grid;gap:8px;font-size:13px;margin-top:8px}
+  .cmp{width:100%;border-collapse:collapse;font-size:13px}
+  .cmp th,.cmp td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+  .cmp th:first-child,.cmp td:first-child{text-align:left}
+  .cmp th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .up{color:var(--green);font-weight:700}.dn{color:var(--red);font-weight:700}
+  .sum{background:var(--brand-l);border-radius:12px;padding:12px;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="side">
+    <p class="kicker">Concept prototype · AI / LLM product</p>
+    <h1>Rafiq AI: a support agent that knows when to hand off to a human.</h1>
+    <p class="lead">Most "AI chatbots" fail because they're judged on how many chats they deflect, not on whether customers actually get help. Rafiq looks up real order data, follows written policy, offers fixes it is allowed to make, and hands off to a human agent with a full summary when a case needs one.</p>
+    <div class="brief">
+      <div><b>Problem</b>Support queues spike during sales events. First-response times balloon, and scripted bots frustrate customers.</div>
+      <div><b>Users</b>Marketplace shoppers · human support agents · support &amp; AI product team</div>
+      <div><b>North-star metric</b>Chats resolved by the AI with customer satisfaction ≥ 4/5 (not just "deflected")</div>
+      <div><b>Guardrails</b>Hallucination rate &lt; 1% on the evaluation test set · never offers compensation beyond policy · hands off on frustration, low confidence or repeat contact</div>
+      <div><b>What it shows</b>AI PM fundamentals: tool use, guardrails, human-in-the-loop design, offline evals and staged rollouts</div>
+    </div>
+    <div class="links"><a class="b" href="../#prototypes">← All prototypes</a></div>
+    <ol class="steps" id="steps">
+      <li data-s="0"><b>1</b>Customer chat: AI uses tools &amp; policy</li>
+      <li data-s="1"><b>2</b>Hard case: AI hands off to a human</li>
+      <li data-s="2"><b>3</b>Agent desk: AI summary &amp; draft</li>
+      <li data-s="3"><b>4</b>PM view: quality &amp; safety evals</li>
+      <li data-s="4"><b>5</b>Release gate: ship v2.3?</li>
+    </ol>
+    <p class="note">Fictional product by <b>Nabeel Munir</b>. The conversation is scripted to show the design; no live AI model is connected. Metrics are illustrative.</p>
+  </div>
+
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+
+    <section class="screen on" id="s0">
+      <div class="bar"><div class="agent"><div class="av">R</div><div><b style="font-size:15px">Souqly Support</b><div class="muted" style="font-size:12px">Rafiq AI · replies instantly</div></div></div></div>
+      <div class="chat">
+        <div class="msg sys">You're chatting with Rafiq, Souqly's AI assistant. You can ask for a human anytime.</div>
+      </div>
+      <div class="chips" id="c0"><button class="chip" onclick="q1()">Where is my order? It was due yesterday</button></div>
+    </section>
+
+    <section class="screen" id="s1">
+      <div class="bar"><div class="agent"><div class="av">R</div><div><b style="font-size:15px">Souqly Support</b><div class="muted" style="font-size:12px">Rafiq AI</div></div></div></div>
+      <div class="chat">
+        <div class="msg sys">New conversation · Customer: Omar K.</div>
+      </div>
+      <div class="chips" id="c1"><button class="chip" onclick="q3()">This is the 3rd time my refund failed. I want a real person!</button></div>
+    </section>
+
+    <section class="screen" id="s2">
+      <div class="bar"><h2>Agent desk · Layla</h2><span class="pill r">Priority</span></div>
+      <div class="body">
+        <div class="card">
+          <div class="row"><b style="font-size:14px">Omar K. · refund issue</b><span class="pill r">😠 Frustrated</span></div>
+          <div class="sum" style="margin-top:10px"><b>AI summary</b><br>3rd contact about the refund for order SQ-77410 (AED 349, returned 2 Jan). Refund to card failed twice, with the bank declining the reversal (card expired). The customer wants a human. <b>Not promised:</b> any compensation.</div>
+          <div style="margin-top:8px"><span class="src">Order SQ-77410</span><span class="src">Refund log ×2</span><span class="src">Policy: Refunds §4.2</span></div>
+        </div>
+        <div class="card">
+          <b style="font-size:14px">Suggested reply</b> <span class="muted">(edit before sending)</span>
+          <p style="font-size:14px;margin-top:8px;line-height:1.5" id="draft">Hi Omar, I'm Layla and I'm so sorry about this. Your refund failed because the card it was going to has expired. I've moved your AED 349 to your Souqly wallet instantly, and you can withdraw it to a new card or bank account anytime. As an apology I've added AED 25 credit (within policy for repeat contacts).</p>
+        </div>
+        <div class="row" style="gap:10px"><button class="btn sec" onclick="toast('Edit mode: not in this prototype')">Edit</button><button class="btn" onclick="sent()">Send</button></div>
+      </div>
+      <div class="foot"><button class="btn sec" onclick="go(3)">Switch to PM view →</button></div>
+    </section>
+
+    <section class="screen" id="s3">
+      <div class="bar"><h2>Rafiq · Quality dashboard</h2><span class="muted">Last 7 days</span></div>
+      <div class="body">
+        <div class="kpi">
+          <div><span class="muted">Resolved by AI, CSAT ≥4</span><b>64%</b><span class="pill g">+6 pts</span></div>
+          <div><span class="muted">Hallucination rate (evals)</span><b>0.7%</b><span class="pill g">Under 1% limit</span></div>
+          <div><span class="muted">CSAT · AI vs human</span><b>4.4 / 4.3</b></div>
+          <div><span class="muted">Median first response</span><b>3 sec</b><span class="pill g">was 11 min</span></div>
+        </div>
+        <div class="card"><b style="font-size:14px">Why chats went to humans</b>
+          <div class="bar2">
+            <div><div class="row"><span>Customer frustration detected</span><b>38%</b></div><div class="progress"><i style="width:38%"></i></div></div>
+            <div><div class="row"><span>Needs an action AI can't take</span><b>31%</b></div><div class="progress"><i style="width:31%"></i></div></div>
+            <div><div class="row"><span>Low confidence / no policy found</span><b>19%</b></div><div class="progress"><i style="width:19%"></i></div></div>
+            <div><div class="row"><span>Customer asked for a human</span><b>12%</b></div><div class="progress"><i style="width:12%"></i></div></div>
+          </div></div>
+        <div class="card"><div class="row"><span class="muted">Guardrail breaches (compensation over policy)</span><b style="color:var(--green)">0</b></div></div>
+      </div>
+      <div class="foot"><button class="btn" onclick="go(4)">Review new model version →</button></div>
+    </section>
+
+    <section class="screen" id="s4">
+      <div class="bar"><button class="back" onclick="go(3)">‹</button><h2>Release gate · v2.3</h2></div>
+      <div class="body">
+        <p class="muted">Offline eval: 1,200 real past conversations, graded against policy. v2.3 adds Arabic-English code-switching and the "move refund to wallet" tool.</p>
+        <div class="card" style="padding:8px 14px">
+          <table class="cmp"><tr><th>Metric</th><th>v2.2</th><th>v2.3</th></tr>
+            <tr><td>Correct resolution</td><td>87%</td><td class="up">91%</td></tr>
+            <tr><td>Hallucination</td><td>0.7%</td><td class="up">0.5%</td></tr>
+            <tr><td>Policy violations</td><td>0</td><td>0</td></tr>
+            <tr><td>Arabic / mixed chats</td><td>71%</td><td class="up">88%</td></tr>
+            <tr><td>Cost per chat</td><td>$0.021</td><td class="dn">$0.026</td></tr></table>
+        </div>
+        <div class="card"><b style="font-size:14px">PM decision</b><p class="muted" style="margin-top:4px">Quality gain is worth the +$0.005 per chat (a human-handled chat costs ~$1.80). Roll out to 10% of traffic, watch CSAT and handoff rate for 7 days, then go to 50% and 100%.</p></div>
+        <div id="shipped" style="display:none" class="card"><div class="row"><b>v2.3 live on 10% of traffic</b><span class="pill g">Monitoring</span></div></div>
+      </div>
+      <div class="foot"><button class="btn" id="shipBtn" onclick="ship()">Ship to 10% →</button></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script src="../assets/proto.js"></script>
+<script>
+  function q1(){
+    setChips('c0','');
+    say('u','Where is my order? It was due yesterday 😕');
+    play([[400,'typing'],[700,'tool','🔎 Looked up order SQ-88213'],[500,'tool','🚚 Checked courier tracking'],[400,'typing'],
+      [900,'a','Sorry about that, Sara. Your <b>wireless headphones (SQ-88213)</b> missed yesterday\'s slot because the courier van was delayed. They\'re now <b>out for delivery, arriving today by 6pm</b>.<br><span class="src">Courier scan 08:12</span>'],
+      [700,'a','Because it arrived late, you\'re eligible for an <b>AED 10 voucher</b>. Want me to add it? <span class="src">Policy: Late delivery §2.1</span>']],
+      ()=>setChips('c0','<button class="chip" onclick="q2()">Yes please, and can I get it before 3pm?</button>'));
+  }
+  function q2(){
+    setChips('c0','');
+    say('u','Yes please, and can I get it before 3pm?');
+    play([[400,'typing'],[600,'tool','🏷️ Added voucher LATE10 to account'],[500,'tool','⏱️ Checked express slots'],[400,'typing'],
+      [900,'a','Done: <b>AED 10 voucher added</b> ✓<br>I can\'t guarantee a 3pm slot on this van, but I\'ve asked the courier to <b>prioritise your drop</b>. You\'ll get a live tracking link 30 min before arrival.'],
+      [700,'a','Anything else I can help with?']],
+      ()=>setChips('c0','<button class="chip" onclick="resolved()">No, that\'s all, thanks! 👍</button>'));
+  }
+  function resolved(){
+    setChips('c0','');
+    say('u','No, that\'s all, thanks! 👍');
+    play([[500,'typing'],[700,'a','Happy to help! How did I do?'],[600,'msg sys','⭐⭐⭐⭐⭐ Rated 5/5 · Resolved by AI in 1m 40s']],
+      ()=>setChips('c0','<button class="chip" onclick="go(1)">Next: a hard case →</button>'));
+  }
+  function q3(){
+    setChips('c1','');
+    say('u','This is the 3rd time my refund failed. I want a real person!');
+    play([[400,'typing'],[600,'tool','🔎 Looked up refunds for Omar K.'],[500,'tool','⚠️ Handoff triggered: repeat contact + frustration + human requested'],[400,'typing'],
+      [900,'a','I\'m really sorry, Omar. You shouldn\'t have to ask three times. I\'m connecting you to <b>Layla</b> from our team now, and I\'ve passed on everything so you won\'t need to repeat yourself.'],
+      [800,'msg sys','👩🏻‍💼 Layla joined · average wait 40 sec']],
+      ()=>setChips('c1','<button class="chip" onclick="go(2)">See Layla\'s agent desk →</button>'));
+  }
+  function sent(){toast('Sent ✓ · Refund moved to wallet');document.getElementById('draft').style.opacity=.5}
+  function ship(){const s=document.getElementById('shipped');if(s.style.display==='block'){go(0);location.reload();return}
+    s.style.display='block';document.getElementById('shipBtn').textContent='Restart demo';toast('Staged rollout started')}
+  // auto-start with a hint
+  setTimeout(()=>toast('Tap the suggested message to start'),600);
+</script>
+</body>
+</html>
