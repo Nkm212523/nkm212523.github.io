@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback Hub — Closed-Loop Customer Feedback Prototype | Nabeel Munir</title>
+<meta name="description" content="Concept prototype: a closed-loop customer feedback tool. Collect from every channel, cluster with AI, prioritise with RICE, ship, and tell every requester. By Nabeel Munir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+<style>
+  :root{--brand:#1F3864;--brand-d:#14264A;--brand-l:#E8EEF9;--accent:#2F6FEB}
+  .wrap2{max-width:1180px;margin:0 auto;padding:36px 24px 60px}
+  .top{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:start;margin-bottom:28px}
+  .top h1{font-size:36px;letter-spacing:-.03em;line-height:1.1}
+  .top .kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .top p.lead{color:var(--muted);margin:14px 0;font-size:16px;line-height:1.6}
+  .steps.h{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .steps.h li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px}
+  .win{background:#fff;border-radius:14px;box-shadow:0 30px 60px rgba(15,23,42,.18);overflow:hidden;border:1px solid #CBD5E1}
+  .chrome{height:40px;background:#F1F5F9;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 14px}
+  .chrome i{width:12px;height:12px;border-radius:50%;background:#F87171}.chrome i:nth-child(2){background:#FBBF24}.chrome i:nth-child(3){background:#34D399}
+  .chrome .url{margin-left:16px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 12px;font-size:12px;color:var(--muted);flex:1;max-width:420px}
+  .app{display:grid;grid-template-columns:200px 1fr;min-height:560px}
+  .nav{background:var(--brand-d);color:#C7D2FE;padding:18px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+  .nav b{color:#fff;font-size:16px;padding:0 10px 14px}
+  .nav button{background:none;border:none;color:inherit;font:500 14px Inter,sans-serif;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between}
+  .nav button.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+  .nav .ct{background:rgba(255,255,255,.15);border-radius:999px;padding:0 8px;font-size:12px}
+  .main{padding:22px 26px;background:#FAFBFD;overflow:auto}
+  .pane{display:none}.pane.on{display:block;animation:fadeUp .25s ease}
+  .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}
+  .ph h2{font-size:20px;letter-spacing:-.02em}
+  .act{background:var(--accent);color:#fff;border:none;border-radius:9px;padding:10px 16px;font:600 14px Inter,sans-serif;cursor:pointer}
+  .act.sec{background:#fff;color:var(--brand);border:1.5px solid var(--line)}
+  .fb{display:grid;grid-template-columns:110px 1fr 150px 110px;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:14px}
+  .ch{font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;text-align:center}
+  .ch.s{background:#E0F2FE;color:#0369A1}.ch.n{background:#FEF3C7;color:#92400E}.ch.c{background:#EDE9FE;color:#5B21B6}.ch.a{background:#DCFCE7;color:#166534}.ch.i{background:#FCE7F3;color:#9D174D}
+  .tagz{display:flex;gap:4px;flex-wrap:wrap}
+  .tg{font-size:11px;background:var(--brand-l);color:var(--brand);border-radius:5px;padding:2px 6px;font-weight:600}
+  .tg.pend{background:#F1F5F9;color:#94A3B8}
+  .themes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .th{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+  .th h3{font-size:16px;margin-bottom:8px}
+  .th .q{font-size:13px;color:#334155;background:var(--bg);border-left:3px solid #CBD5E1;padding:6px 10px;margin-top:6px;border-radius:0 6px 6px 0}
+  .stat{display:flex;gap:16px;font-size:13px;color:var(--muted)}
+  .stat b{color:var(--ink)}
+  table.rice{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+  .rice th{background:#F1F5F9;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:10px 12px}
+  .rice td{padding:10px 12px;border-top:1px solid var(--line)}
+  .rice input,.rice select{width:80px;padding:6px 8px;font-size:13px}
+  .rice .score{font-weight:800;font-size:16px;color:var(--brand)}
+  .rice tr.lead-row td{background:#F0F6FF}
+  .road{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .lane{background:#F1F5F9;border-radius:12px;padding:12px;min-height:280px}
+  .lane h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;font-size:14px}
+  .item.new{border:2px solid var(--accent);animation:fadeUp .3s ease}
+  .item .muted{font-size:12px}
+  .loop{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+  .mail{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;font-size:14px;line-height:1.6}
+  .mail .hd{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px;font-size:13px;color:var(--muted)}
+  .langt{display:flex;gap:6px;margin-bottom:10px}
+  .langt button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font:600 12px Inter,sans-serif;cursor:pointer}
+  .langt button.on{border-color:var(--brand);background:var(--brand-l)}
+  .vol{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:12px}
+  .vol div{flex:1;background:#CBD5E1;border-radius:4px 4px 0 0;position:relative}
+  .vol div.after{background:var(--green)}
+  .vol span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted)}
+  .note2{font-size:13px;color:var(--muted);margin-top:18px}
+  @media (max-width:900px){.top{grid-template-columns:1fr}.app{grid-template-columns:1fr}.nav{flex-direction:row;overflow-x:auto}.nav b{display:none}.fb{grid-template-columns:1fr}.themes,.road,.loop{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap2">
+  <div class="top">
+    <div>
+      <p class="kicker">Concept prototype · Research &amp; customer feedback</p>
+      <h1>Feedback Hub: from scattered feedback to a closed loop.</h1>
+      <p class="lead">Feedback arrives everywhere: support chats, NPS comments, sales calls, Arabic app reviews. This tool brings it into one inbox, groups it into themes with AI, sizes it by customers and revenue, prioritises it with RICE, and, when something ships, tells every customer who asked for it.</p>
+      <div class="links" style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="b" style="padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid var(--line);color:var(--navy);background:#fff" href="../#research">← Research &amp; feedback</a>
+        <a class="b" style="padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;background:var(--brand);color:#fff" href="../work/feedback-process.html">Read the process behind it</a>
+      </div>
+    </div>
+    <div class="brief" style="margin:0">
+      <div><b>Problem</b>Feedback is scattered across 5+ tools. PMs prioritise based on the loudest voice, and customers never hear back.</div>
+      <div><b>Users</b>Product managers · support leads · account managers</div>
+      <div><b>North-star metric</b>% of shipped roadmap items linked to customer feedback, with every requester notified</div>
+      <div><b>AI's role</b>Suggests tags and themes, which humans review. A human makes every prioritisation decision.</div>
+    </div>
+  </div>
+
+  <ol class="steps h" id="steps">
+    <li data-s="0" class="on"><b>1</b>Inbox from every channel</li>
+    <li data-s="1"><b>2</b>AI clusters into themes</li>
+    <li data-s="2"><b>3</b>Prioritise with RICE</li>
+    <li data-s="3"><b>4</b>Roadmap &amp; ship</li>
+    <li data-s="4"><b>5</b>Close the loop &amp; measure</li>
+  </ol>
+
+  <div class="win">
+    <div class="chrome"><i></i><i></i><i></i><div class="url">feedbackhub.app / fawtar / inbox</div></div>
+    <div class="app">
+      <div class="nav" id="nav">
+        <b>◎ Feedback Hub</b>
+        <button class="on" onclick="tab(0)">Inbox <span class="ct">214</span></button>
+        <button onclick="tab(1)">Themes <span class="ct" id="thc">0</span></button>
+        <button onclick="tab(2)">Prioritise</button>
+        <button onclick="tab(3)">Roadmap</button>
+        <button onclick="tab(4)">Close the loop</button>
+      </div>
+      <div class="main">
+
+        <div class="pane on" id="p0">
+          <div class="ph"><div><h2>Inbox</h2><div class="muted">214 new items this week · 6 channels</div></div><button class="act" id="clBtn" onclick="cluster()">✨ Tag &amp; cluster with AI</button></div>
+          <div id="fbList"></div>
+        </div>
+
+        <div class="pane" id="p1">
+          <div class="ph"><div><h2>Themes</h2><div class="muted">214 items → 9 themes · showing top 4 · tag accuracy (weekly human review): <b style="color:var(--green)">93%</b></div></div><button class="act" onclick="tab(2)">Prioritise →</button></div>
+          <div class="themes">
+            <div class="th"><div class="row"><h3>🔄 Accounting software sync</h3><span class="pill a">↑ 40%</span></div><div class="stat"><span><b>63</b> customers</span><span><b>AED 1.2M</b> ARR</span><span>Mostly bookkeepers</span></div><div class="q">"I re-type every invoice into my accounting software. Double work."</div><div class="q">"Sales call: deal blocked, they need the sync before switching."</div></div>
+            <div class="th"><div class="row"><h3>🌐 Arabic invoice templates</h3><span class="pill a">↑ 22%</span></div><div class="stat"><span><b>48</b> customers</span><span><b>AED 0.6M</b> ARR</span><span>Owners</span></div><div class="q" dir="rtl" style="border-left:none;border-right:3px solid #CBD5E1">"نحتاج الفاتورة باللغة العربية لعملائنا الحكوميين"</div><div class="q">(AI translation: "We need the invoice in Arabic for our government clients")</div></div>
+            <div class="th"><div class="row"><h3>⏰ Smarter reminders</h3><span class="pill b">Stable</span></div><div class="stat"><span><b>39</b> customers</span><span><b>AED 0.5M</b> ARR</span><span>Owners</span></div><div class="q">"Let me schedule a reminder 3 days before the due date."</div></div>
+            <div class="th"><div class="row"><h3>💳 Partial payments on pay-link</h3><span class="pill b">New</span></div><div class="stat"><span><b>17</b> customers</span><span><b>AED 0.3M</b> ARR</span><span>Mixed</span></div><div class="q">"My customer wanted to pay half now and half next month."</div></div>
+          </div>
+        </div>
+
+        <div class="pane" id="p2">
+          <div class="ph"><div><h2>Prioritise (RICE)</h2><div class="muted">Edit any value and the ranking updates live. RICE informs the decision; it doesn't make it.</div></div><button class="act" onclick="addRoad()">Add top item to roadmap →</button></div>
+          <table class="rice"><thead><tr><th>Theme</th><th>Reach / qtr</th><th>Impact</th><th>Confidence</th><th>Effort (wks)</th><th>Score</th></tr></thead><tbody id="rb"></tbody></table>
+          <p class="note2">💡 Reach = accounts affected per quarter · Impact: 3 = massive, 2 = high, 1 = medium, 0.5 = low · Confidence comes from evidence (interviews, data) · Effort is estimated by engineering</p>
+        </div>
+
+        <div class="pane" id="p3">
+          <div class="ph"><div><h2>Roadmap</h2><div class="muted">Every item links back to the feedback behind it</div></div><button class="act" id="shipBtn" onclick="ship()">Mark top item as shipped ✓</button></div>
+          <div class="road">
+            <div class="lane"><h4>Now</h4><div id="now"><div class="item"><b>E-invoicing network certification</b><div class="muted">Strategic · July 2027 deadline</div></div></div></div>
+            <div class="lane"><h4>Next</h4><div class="item"><b>Smarter reminders</b><div class="muted">39 customers linked</div></div></div>
+            <div class="lane"><h4>Later</h4><div class="item"><b>Partial payments</b><div class="muted">17 customers linked · low confidence, needs research</div></div></div>
+          </div>
+        </div>
+
+        <div class="pane" id="p4">
+          <div class="ph"><div><h2>Close the loop</h2><div class="muted" id="loopSub">Notify everyone who asked</div></div><button class="act" id="sendBtn" onclick="sendLoop()">Send to requesters</button></div>
+          <div class="loop">
+            <div class="mail">
+              <div class="langt"><button class="on" onclick="setLang(0,this)">English</button><button onclick="setLang(1,this)">العربية</button></div>
+              <div id="mailBody"></div>
+            </div>
+            <div>
+              <div class="card"><b style="font-size:14px">Audience</b>
+                <div class="row" style="margin-top:8px;font-size:14px"><span class="muted">Customers who asked for it</span><b id="aud">63</b></div>
+                <div class="row" style="font-size:14px"><span class="muted">Their account managers (cc)</span><b>11</b></div>
+                <div class="row" style="font-size:14px"><span class="muted">Language split</span><b>EN 71% · AR 29%</b></div></div>
+              <div class="card" style="margin-top:12px" id="impactCard"><b style="font-size:14px">Did the pain go away?</b><p class="muted" style="margin-top:4px">Weekly volume of this theme, before and after release</p>
+                <div class="vol"><div style="height:60%"><span>W-4</span></div><div style="height:72%"><span>W-3</span></div><div style="height:80%"><span>W-2</span></div><div style="height:88%"><span>W-1</span></div><div class="after" style="height:40%"><span>W+1</span></div><div class="after" style="height:22%"><span>W+2</span></div><div class="after" style="height:12%"><span>W+3</span></div></div>
+                <div class="row" style="margin-top:24px;font-size:14px"><span class="muted">Theme volume after release</span><b style="color:var(--green)">−86%</b></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <p class="note2">Fictional tool by <b>Nabeel Munir</b>, shown here on feedback for the Fawtar concept. All feedback, customers and numbers are illustrative.</p>
+  <div class="toast" id="toast" style="position:fixed"></div>
+</div>
+<script src="../assets/proto.js"></script>
+<script>
+  const FB=[
+    ['s','Support chat','"Is there a way to push invoices into my accounting software? I enter everything twice."',['Feature','Integrations','Bookkeeper'],'AED 48k ARR'],
+    ['n','NPS · 6','"Good app but my government clients need Arabic invoices."',['Feature','Templates','Owner'],'AED 12k ARR'],
+    ['c','Sales call','"Deal with Karim & Co blocked: they need accounting sync before switching 14 clients."',['Feature','Integrations','Bookkeeper'],'AED 84k pipeline'],
+    ['a','App review ★2','"نحتاج الفاتورة باللغة العربية"',['Feature','Templates','Owner'],'n/a'],
+    ['i','Interview P04','"I\'d love a reminder that goes out 3 days before the due date, not after."',['Feature','Reminders','Owner'],'AED 9k ARR'],
+    ['s','Support ticket','"Customer tried to pay half the invoice on the link and it failed."',['Bug','Pay-link','Owner'],'AED 6k ARR']
+  ];
+  const CH={s:'Support',n:'NPS',c:'Sales',a:'App store',i:'Interview'};
+  function renderFB(tagged){document.getElementById('fbList').innerHTML=FB.map(f=>'<div class="fb"><span class="ch '+f[0]+'">'+CH[f[0]]+'</span><span'+(f[2].match(/[؀-ۿ]/)?' dir="rtl"':'')+'>'+f[2]+'</span><span class="tagz">'+(tagged?f[3].map(t=>'<span class="tg">'+t+'</span>').join(''):'<span class="tg pend">untagged</span>')+'</span><span class="muted" style="font-size:12px;text-align:right">'+f[4]+'</span></div>').join('')}
+  let rows=[['Accounting software sync',420,2,80,6],['Arabic invoice templates',310,1,100,2],['Smarter reminders',260,1,80,3],['Partial payments on pay-link',150,1,50,3]];
+  function score(r){return Math.round(r[1]*r[2]*(r[3]/100)/r[4])}
+  function renderRice(){
+    const sorted=[...rows].sort((a,b)=>score(b)-score(a));
+    document.getElementById('rb').innerHTML=sorted.map((r,i)=>{const k=rows.indexOf(r);return '<tr class="'+(i?'':'lead-row')+'"><td><b>'+r[0]+'</b></td>'+
+      '<td><input type="number" value="'+r[1]+'" onchange="upd('+k+',1,this.value)"></td>'+
+      '<td><select onchange="upd('+k+',2,this.value)">'+[3,2,1,0.5,0.25].map(v=>'<option'+(v==r[2]?' selected':'')+'>'+v+'</option>').join('')+'</select></td>'+
+      '<td><select onchange="upd('+k+',3,this.value)">'+[100,80,50].map(v=>'<option value="'+v+'"'+(v==r[3]?' selected':'')+'>'+v+'%</option>').join('')+'</select></td>'+
+      '<td><input type="number" min="1" value="'+r[4]+'" onchange="upd('+k+',4,this.value)"></td><td class="score">'+score(r)+'</td></tr>'}).join('');
+  }
+  function upd(k,i,v){rows[k][i]=Math.max(i===4?1:0,+v);renderRice()}
+  let topItem=null, shipped=false, li=0;
+  function tab(n){document.querySelectorAll('.pane').forEach((p,i)=>p.classList.toggle('on',i===n));document.querySelectorAll('#nav button').forEach((b,i)=>b.classList.toggle('on',i===n));
+    document.querySelectorAll('#steps li').forEach(l=>{const s=+l.dataset.s;l.className=s===n?'on':(s<n?'done':'')});
+    document.querySelector('.url').textContent='feedbackhub.app / fawtar / '+['inbox','themes','prioritise','roadmap','close-the-loop'][n];
+    if(n===4)renderMail();}
+  function cluster(){const b=document.getElementById('clBtn');b.textContent='Clustering 214 items…';b.disabled=true;
+    setTimeout(()=>{renderFB(true);document.getElementById('thc').textContent='9';b.disabled=false;b.textContent='View 9 themes →';b.onclick=()=>tab(1);toast('214 items tagged into 9 themes')},1100)}
+  function addRoad(){topItem=[...rows].sort((a,b)=>score(b)-score(a))[0];
+    const now=document.getElementById('now');if(!now.querySelector('.new'))now.insertAdjacentHTML('beforeend','<div class="item new"><b>'+topItem[0]+'</b><div class="muted">RICE '+score(topItem)+' · linked to customer feedback · added just now</div></div>');
+    tab(3);toast('Added to Now: '+topItem[0])}
+  function ship(){if(!topItem){toast('Add an item from Prioritise first');return}shipped=true;
+    const n=document.querySelector('#now .new');n.innerHTML='<b>'+topItem[0]+' ✓</b><div class="muted">Shipped · ready to tell customers</div>';n.style.borderColor='var(--green)';
+    toast('Shipped 🎉');setTimeout(()=>tab(4),700)}
+  const AUD={'Accounting software sync':63,'Arabic invoice templates':48,'Smarter reminders':39,'Partial payments on pay-link':17};
+  function renderMail(){const t=topItem?topItem[0]:'Accounting software sync';document.getElementById('aud').textContent=AUD[t];
+    document.getElementById('loopSub').textContent='Notify the '+AUD[t]+' customers who asked for: '+t;
+    document.getElementById('mailBody').innerHTML = li===0
+      ? '<div class="hd">To: Sara (Al Noor Trading) · Subject: You asked, we built it: '+t+'</div>Hi Sara,<br><br>In October you told us: <i>"'+quote(t)+'"</i><br><br>Thanks to feedback from you and '+(AUD[t]-1)+' other businesses, <b>'+t.toLowerCase()+' is now live</b> in Fawtar. Here\'s how to turn it on in under a minute → <u>Settings › '+t.split(' ')[0]+'</u><br><br>Keep the ideas coming. Just reply to this email.<br>Nabeel, Product team'
+      : '<div class="hd" dir="rtl">إلى: سارة · الموضوع: طلبتم، ونفّذنا</div><div dir="rtl">مرحباً سارة،<br><br>شكراً لملاحظاتك وملاحظات '+(AUD[t]-1)+' شركة أخرى، أصبحت هذه الميزة متاحة الآن في فوترة. يمكنك تفعيلها من الإعدادات خلال أقل من دقيقة.<br><br>نرحب دائماً بأفكارك، فقط قم بالرد على هذه الرسالة.<br>نبيل، فريق المنتج</div>';}
+  function quote(t){return {'Accounting software sync':'I enter everything twice.','Arabic invoice templates':'My government clients need Arabic invoices.','Smarter reminders':'I\'d love a reminder 3 days before the due date.','Partial payments on pay-link':'My customer wanted to pay half now.'}[t]}
+  function setLang(i,b){li=i;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderMail()}
+  function sendLoop(){const b=document.getElementById('sendBtn');if(b.dataset.sent){location.reload();return}b.dataset.sent=1;b.textContent='Restart demo';
+    toast('Sent to '+document.getElementById('aud').textContent+' customers · 11 account managers cc\'d');}
+  renderFB(false);renderRice();
+</script>
+</body>
+</html>

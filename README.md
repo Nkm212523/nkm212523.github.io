@@ -17,6 +17,14 @@ Portfolio site of **Nabeel Munir**, Senior Product Manager (Fintech & Payments �
 | Sahra Air: disruption rebooking | Airline / travel | [/sahra-air](https://nkm212523.github.io/sahra-air/) |
 | Sukoon: fractional real estate | PropTech / fintech | [/sukoon](https://nkm212523.github.io/sukoon/) |
 
+## 🔬 Research & customer feedback
+| Page | Link |
+|---|---|
+| Fawtar discovery kit (plan, screener, interview guide, synthesis) | [/work/fawtar-discovery.html](https://nkm212523.github.io/work/fawtar-discovery.html) |
+| Survey design with live preview | [/work/survey-design.html](https://nkm212523.github.io/work/survey-design.html) |
+| Customer feedback process | [/work/feedback-process.html](https://nkm212523.github.io/work/feedback-process.html) |
+| ▶ Feedback Hub prototype | [/feedback-hub](https://nkm212523.github.io/feedback-hub/) |
+
 ## 📄 Product writing
 | Document | Link |
 |---|---|
