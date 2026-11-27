@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabby Teardown | Nabeel Munir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F3864;--navy-d:#14264A;--ink:#1A1A1A;--muted:#5B6474;--line:#E3E7EE;--soft:#F5F7FB;--accent:#2F6FEB}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;font-size:16px}
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav div{max-width:860px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+nav a{color:var(--navy);text-decoration:none;font-weight:700}nav a.s{font-weight:500;font-size:14px;color:var(--muted)}
+main{max-width:860px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:clamp(30px,4.5vw,42px);line-height:1.15;letter-spacing:-.03em;color:var(--navy-d);margin:0 0 12px}
+h2{font-size:24px;letter-spacing:-.02em;color:var(--navy-d);margin:48px 0 12px;padding-top:8px}
+h3{font-size:18px;color:var(--navy-d);margin:28px 0 8px}
+a{color:var(--accent)}p,li{color:#2b2f36}
+blockquote{margin:20px 0;padding:14px 18px;background:#EEF4FF;border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
+blockquote p{margin:0;color:var(--navy-d)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy-d);font-weight:700}
+thead:has(th:empty){display:none}
+code{background:var(--soft);padding:2px 6px;border-radius:4px;font-size:14px}
+pre{background:#0F172A;color:#E2E8F0;padding:18px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.6}
+pre code{background:none;color:inherit;padding:0}
+hr{border:none;border-top:1px solid var(--line);margin:40px 0}
+em{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:32px;border-top:1px solid var(--line)}
+</style></head><body>
+<nav><div><a href="../">Nabeel Munir</a><a class="s" href="../#writing">← All work</a></div></nav>
+<main>
+<h1
+id="product-teardown-tabby-from-bnpl-button-to-gulf-money-app">Product
+Teardown: Tabby, from BNPL button to Gulf money app</h1>
+<p><em>By Nabeel Munir · Senior Product Manager · Updated Jan
+2027</em></p>
+<blockquote>
+<p>I led stakeholder alignment and PMO for a BNPL rollout and
+co-launched a co-branded card at Daraz (Alibaba Group), so I look at
+Tabby as both a user and someone who has built in this space. This is an
+outside-in analysis from public information. Metrics marked
+<strong>[Hypothesis]</strong> are my estimates, not Tabby data.</p>
+</blockquote>
+<hr />
+<h2 id="1-snapshot">1. Snapshot</h2>
+<table>
+<tbody>
+<tr class="odd">
+<td><strong>What it is</strong></td>
+<td>Buy-now-pay-later platform that has expanded into cards,
+subscriptions, a shopping app and a wallet</td>
+</tr>
+<tr class="even">
+<td><strong>Markets</strong></td>
+<td>Saudi Arabia, UAE, Kuwait</td>
+</tr>
+<tr class="odd">
+<td><strong>Scale</strong></td>
+<td>25M+ registered users, 70,000+ business partners, $18B+ annualised
+transaction volume</td>
+</tr>
+<tr class="even">
+<td><strong>Funding</strong></td>
+<td>$233M Series F at a <strong>$6.5B valuation</strong> (Sep 2026);
+profitable since 2023</td>
+</tr>
+<tr class="odd">
+<td><strong>Business model</strong></td>
+<td>Mostly merchant fees (the merchant pays for conversion and a bigger
+basket), plus subscription (Tabby+) and late fees</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-core-job-to-be-done">2. Core job to be done</h2>
+<ul>
+<li><strong>Shopper:</strong> <em>"Let me buy the thing now without
+paying it all today, and without the guilt or interest of a credit
+card."</em></li>
+<li><strong>Merchant:</strong> <em>"Increase conversion and average
+order value without taking credit risk."</em></li>
+</ul>
+<p>BNPL wins in the Gulf partly because credit-card penetration and
+trust in revolving credit are lower than in the West. Tabby sells
+<strong>interest-free, fixed, predictable</strong> instalments, which
+suits that market well.</p>
+<h2 id="3-product-map-how-tabby-moved-beyond-the-checkout-button">3.
+Product map: how Tabby moved beyond the checkout button</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Product</th>
+<th>Strategic role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Acquisition</strong></td>
+<td>Pay-in-4 at online and in-store checkout</td>
+<td>Merchants pay to acquire Tabby's users for them, so acquisition is
+close to free</td>
+</tr>
+<tr class="even">
+<td><strong>2. Engagement</strong></td>
+<td><strong>Tabby Shop</strong>: deals and discovery app</td>
+<td>Moves the start of the purchase from the merchant's site into
+Tabby's own app</td>
+</tr>
+<tr class="odd">
+<td><strong>3. Everywhere spend</strong></td>
+<td><strong>Tabby Card</strong> (spending line, pay the statement within
+40 days, split purchases afterwards)</td>
+<td>Breaks out of the partner-merchant network</td>
+</tr>
+<tr class="even">
+<td><strong>4. Recurring revenue</strong></td>
+<td><strong>Tabby+</strong> subscription</td>
+<td>Turns occasional BNPL users into a predictable revenue stream; lets
+you split payments wherever Visa is accepted</td>
+</tr>
+<tr class="odd">
+<td><strong>5. Money layer</strong></td>
+<td>Tweeq digital wallet (acquired)</td>
+<td>Wallet, P2P transfers and deposits: the path toward a full money
+app</td>
+</tr>
+</tbody>
+</table>
+<p><strong>My read:</strong> this is the classic fintech <em>checkout →
+app → card → account</em> ladder. Each step raises how often people use
+Tabby and lowers its dependence on any single merchant.</p>
+<h2 id="4-checkout-flow-whats-working">4. Checkout flow: what's
+working</h2>
+<ol type="1">
+<li><strong>Low-commitment entry:</strong> the instalment amount is
+shown on product pages ("4 payments of AED X"), so the price feels
+smaller before the user commits.</li>
+<li><strong>Fast approval:</strong> returning users approve in a few
+taps with a saved card, and there's no visible credit application.</li>
+<li><strong>Predictability:</strong> fixed schedule, no interest, and
+the next due date is easy to find in the app.</li>
+<li><strong>Trust by association:</strong> being offered by large
+regional retailers lends Tabby credibility.</li>
+</ol>
+<h2 id="5-friction--risks-id-watch">5. Friction &amp; risks I'd
+watch</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Observation</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Responsible lending</strong></td>
+<td>BNPL is a licensed, regulated activity (Tabby's Saudi lending runs
+through a SAMA-licensed entity), and scrutiny grows with scale</td>
+<td>Affordability checks add friction. The PM challenge is to add them
+without hurting approval UX</td>
+</tr>
+<tr class="even">
+<td><strong>Late-fee dependence</strong></td>
+<td>Late fees are a revenue line but erode trust</td>
+<td>Brand risk as Tabby becomes a "money app" users are meant to
+trust</td>
+</tr>
+<tr class="odd">
+<td><strong>Network-level competition</strong></td>
+<td>Visa's own instalment solution lets any merchant offer split
+payments without a BNPL partner</td>
+<td>Weakens Tabby's checkout advantage over time, which explains the
+push into Card and Tabby+</td>
+</tr>
+<tr class="even">
+<td><strong>Discovery vs. utility</strong></td>
+<td>Tabby Shop competes for attention with the merchants who pay
+Tabby</td>
+<td>Has to stay useful for partners and not cannibalise them</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-metrics-id-expect-the-team-to-obsess-over-hypothesis">6.
+Metrics I'd expect the team to obsess over
+<strong>[Hypothesis]</strong></h2>
+<ul>
+<li><strong>Merchant side:</strong> conversion lift and AOV lift at
+checkout (the case Tabby makes to merchants), merchant take rate</li>
+<li><strong>User side:</strong> approval rate, repeat-purchase rate
+within 90 days, % of users active outside checkout (Shop, Card,
+wallet)</li>
+<li><strong>Risk:</strong> first-payment default, 30+ days past due,
+loss rate per $ of transaction volume</li>
+<li><strong>North star (likely):</strong> <em>monthly transacting users
+across all surfaces</em></li>
+</ul>
+<h2 id="7-if-i-were-the-pm-3-bets">7. If I were the PM: 3 bets</h2>
+<ol type="1">
+<li><strong>"Smart split" at checkout.</strong> Suggest the best plan
+(pay-in-4 vs. pay-in-full with cashback) based on the user's repayment
+history. <em>Metric:</em> repeat rate ↑, late payments ↓.</li>
+<li><strong>Salary-day aligned schedules.</strong> Let users align due
+dates with payday (in the Gulf, salaries usually land on fixed dates via
+the Wage Protection System). <em>Metric:</em> on-time repayment ↑. This
+is a clear responsible-lending story for regulators.</li>
+<li><strong>Tabby for SMEs (B2B BNPL).</strong> Small businesses buying
+inventory face the same cash-flow gap as consumers. Tabby's merchant
+network is a ready distribution channel. <em>Metric:</em> B2B volume per
+merchant.</li>
+</ol>
+<h2 id="8-what-id-take-from-tabby-as-a-pm">8. What I'd take from Tabby
+as a PM</h2>
+<ul>
+<li><strong>Merchants pay for acquisition</strong>, so build the network
+effect first and the app second.</li>
+<li><strong>Each new product should raise how often people use
+you</strong>, not just add features.</li>
+<li><strong>Profitability before scale-at-all-costs</strong> is credible
+in fintech, and it raises your valuation.</li>
+</ul>
+<hr />
+<h3 id="sources">Sources</h3>
+<ul>
+<li>Wamda, <em>Tabby hits $6.5 billion valuation after $233 million
+Series F</em> (Sep 2026)</li>
+<li>The Paypers, <em>Tabby raises USD 233 million reaching USD 6.5
+billion valuation</em> (Sep 2026)</li>
+<li>Sacra, <em>Tabby research profile</em>: Tabby Card mechanics,
+Tabby+, Visa Installment Solution</li>
+<li>TechCrunch, <em>Tabby doubles valuation to $3.3B…</em> (Feb 2025):
+Tabby Card, Tabby+, Tabby Shop</li>
+<li>Enterprise AM, <em>Tabby raises USD 160 mn in Series E</em> (Feb
+2025): Tweeq acquisition</li>
+</ul>
+</main>
+<footer>© 2027 Nabeel Munir · Senior Product Manager · Dubai, UAE · <a href="mailto:nabeel.munir@outlook.com">nabeel.munir@outlook.com</a></footer>
+</body></html>

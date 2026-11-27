@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fawtar PRD | Nabeel Munir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F3864;--navy-d:#14264A;--ink:#1A1A1A;--muted:#5B6474;--line:#E3E7EE;--soft:#F5F7FB;--accent:#2F6FEB}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;font-size:16px}
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav div{max-width:860px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+nav a{color:var(--navy);text-decoration:none;font-weight:700}nav a.s{font-weight:500;font-size:14px;color:var(--muted)}
+main{max-width:860px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:clamp(30px,4.5vw,42px);line-height:1.15;letter-spacing:-.03em;color:var(--navy-d);margin:0 0 12px}
+h2{font-size:24px;letter-spacing:-.02em;color:var(--navy-d);margin:48px 0 12px;padding-top:8px}
+h3{font-size:18px;color:var(--navy-d);margin:28px 0 8px}
+a{color:var(--accent)}p,li{color:#2b2f36}
+blockquote{margin:20px 0;padding:14px 18px;background:#EEF4FF;border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
+blockquote p{margin:0;color:var(--navy-d)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy-d);font-weight:700}
+thead:has(th:empty){display:none}
+code{background:var(--soft);padding:2px 6px;border-radius:4px;font-size:14px}
+pre{background:#0F172A;color:#E2E8F0;padding:18px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.6}
+pre code{background:none;color:inherit;padding:0}
+hr{border:none;border-top:1px solid var(--line);margin:40px 0}
+em{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:32px;border-top:1px solid var(--line)}
+</style></head><body>
+<nav><div><a href="../">Nabeel Munir</a><a class="s" href="../#writing">← All work</a></div></nav>
+<main>
+<h1 id="prd-fawtar--e-invoicing--get-paid-app-for-uae-smes">PRD: Fawtar
+— E-Invoicing &amp; Get-Paid App for UAE SMEs</h1>
+<table>
+<tbody>
+<tr class="odd">
+<td><strong>Author</strong></td>
+<td>Nabeel Munir, Senior Product Manager</td>
+</tr>
+<tr class="even">
+<td><strong>Status</strong></td>
+<td>Concept PRD (portfolio sample, not a shipped product)</td>
+</tr>
+<tr class="odd">
+<td><strong>Last updated</strong></td>
+<td>Jan 2027</td>
+</tr>
+<tr class="even">
+<td><strong>Live prototype</strong></td>
+<td><a href="../fawtar/">nkm212523.github.io/fawtar</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note:</strong> Fawtar is a fictional product I designed to
+show how I take a product from problem to PRD to prototype. Market facts
+are sourced at the bottom. Anything marked <strong>[Assumption]</strong>
+is a hypothesis I would validate in discovery before committing
+engineering time.</p>
+</blockquote>
+<hr />
+<h2 id="1-tldr">1. TL;DR</h2>
+<p>The UAE is making structured e-invoicing mandatory. Businesses under
+AED 50M revenue must appoint an Accredited Service Provider (ASP) by
+<strong>31 March 2027</strong> and go live on <strong>1 July
+2027</strong>. Most SMEs still send PDF or Excel invoices, which will no
+longer count as valid e-invoices.</p>
+<p><strong>Fawtar</strong> turns that compliance deadline into a growth
+product. It lets an SME issue a compliant e-invoice in under 60 seconds,
+attach a pay-by-link to every invoice, and see exactly who owes what.
+Compliance gets the customer in the door; payments and cash-flow tools
+keep them and make the money.</p>
+<h2 id="2-problem">2. Problem</h2>
+<p><strong>For SME owners and their bookkeepers in the UAE:</strong></p>
+<ol type="1">
+<li><strong>Compliance anxiety:</strong> e-invoicing becomes mandatory
+from 1 July 2027 for businesses below AED 50M revenue. The MoF has said
+unstructured formats (PDF, Word, Excel) are not e-invoices. SME owners
+don't know what an ASP or the 5-corner model is, and don't want to.</li>
+<li><strong>Slow collections:</strong> invoices are emailed as PDFs,
+then followed up on WhatsApp. Payment comes by bank transfer with no
+reference, so matching payments to invoices is manual.
+<strong>[Assumption]</strong> SMEs typically run 45–90 day effective
+collection cycles.</li>
+<li><strong>No cash visibility:</strong> owners can't easily answer "how
+much is overdue, and from whom?"</li>
+</ol>
+<p><strong>Why now:</strong> a hard regulatory deadline creates a
+once-in-a-decade switching moment. Every SME has to pick a solution in
+the next ~6 months.</p>
+<h2 id="3-target-users">3. Target users</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Persona</th>
+<th>Description</th>
+<th>Job to be done</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Owner-operator "Rashid"</strong></td>
+<td>Runs a 6-person trading or services company in Dubai, issues 30–150
+invoices a month, does finance himself on his phone</td>
+<td>"Make me compliant without learning tax tech, and get me paid
+faster."</td>
+</tr>
+<tr class="even">
+<td><strong>Outsourced bookkeeper "Priya"</strong></td>
+<td>Manages books for 15–40 SMEs</td>
+<td>"One place to issue, track and reconcile across all my
+clients."</td>
+</tr>
+<tr class="odd">
+<td><em>Out of scope (v1)</em></td>
+<td>Enterprises &gt; AED 50M (already in Phase 1, served by big ERPs),
+B2C retail</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-goals--success-metrics">4. Goals &amp; success metrics</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Goal</th>
+<th>Metric</th>
+<th>Target (6 months post-launch) <strong>[Assumption]</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fast activation</td>
+<td>% of sign-ups issuing a first compliant e-invoice within 24h</td>
+<td>≥ 60%</td>
+</tr>
+<tr class="even">
+<td>Compliance trust</td>
+<td>% of invoices accepted first time by the e-invoicing network</td>
+<td>≥ 98%</td>
+</tr>
+<tr class="odd">
+<td>Faster cash</td>
+<td>Median days-to-paid on invoices with a pay-link vs. without</td>
+<td>−30%</td>
+</tr>
+<tr class="even">
+<td>Payments adoption (revenue driver)</td>
+<td>% of invoice value collected through Fawtar pay-links</td>
+<td>≥ 25%</td>
+</tr>
+<tr class="odd">
+<td>Retention</td>
+<td>Month-3 logo retention</td>
+<td>≥ 80%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>North-star metric:</strong> <em>Invoice value paid through
+Fawtar per month (AED)</em>. It captures both compliance usage and
+payments revenue.</p>
+<p><strong>Guardrails:</strong> invoice rejection rate, payment failure
+rate, support tickets per 100 invoices.</p>
+<h2 id="5-scope">5. Scope</h2>
+<h3 id="in-scope-mvp-launch-for-the-1-july-2027-deadline">In scope: MVP
+(launch for the 1 July 2027 deadline)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Feature</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F1</td>
+<td><strong>Guided onboarding</strong>: TRN lookup, company details,
+logo; ASP connection handled in the background</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>F2</td>
+<td><strong>Create e-invoice</strong>: customer, line items, VAT
+auto-calculated, structured format validated before sending</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>F3</td>
+<td><strong>Pay-by-link on every invoice</strong>: card, Apple Pay and
+bank transfer with an auto-reference</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>F4</td>
+<td><strong>Invoice status tracking</strong>: Draft → Submitted →
+Delivered → Viewed → Paid / Overdue</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>F5</td>
+<td><strong>Auto-reconciliation</strong>: payments through the link mark
+the invoice paid automatically</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>F6</td>
+<td><strong>Receivables dashboard</strong>: total outstanding, overdue
+buckets (0–30 / 31–60 / 60+), top debtors</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>F7</td>
+<td><strong>Smart reminders</strong>: WhatsApp and email nudges before
+and after the due date, with the pay-link</td>
+<td>P1</td>
+</tr>
+<tr class="even">
+<td>F8</td>
+<td><strong>Mobile-first web app</strong>, English &amp; Arabic
+(RTL)</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>F9</td>
+<td><strong>Bookkeeper multi-company view</strong></td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="out-of-scope-v1">Out of scope (v1)</h3>
+<p>Purchase invoices and AP, full accounting ledger, payroll, B2C
+receipts, invoice financing (planned for v2, see roadmap).</p>
+<h2 id="6-user-stories--acceptance-criteria">6. User stories &amp;
+acceptance criteria</h2>
+<p><strong>US-1: Issue a compliant invoice</strong> <em>As Rashid, I
+want to create and send an e-invoice from my phone in under a minute so
+that I stay compliant without help.</em></p>
+<ul>
+<li>Given a completed onboarding, when I add a customer with a valid TRN
+and at least one line item, then VAT is calculated automatically and the
+invoice passes validation before it is sent.</li>
+<li>If a mandatory field is missing (e.g., customer TRN for B2B), the
+app blocks sending and highlights the field in plain language, not error
+codes.</li>
+<li>After sending, the status changes to <strong>Submitted</strong> and
+then <strong>Delivered</strong> once the network confirms.</li>
+</ul>
+<p><strong>US-2: Get paid from the invoice</strong> <em>As Rashid, I
+want every invoice to include a pay button so my customers can pay
+immediately.</em></p>
+<ul>
+<li>Each invoice carries a unique pay-link and QR code.</li>
+<li>A successful payment marks the invoice <strong>Paid</strong>,
+records the method and fee, and notifies me.</li>
+<li>Partial payments show the remaining balance.</li>
+</ul>
+<p><strong>US-3: Know who owes me</strong> <em>As Rashid, I want to see
+my overdue amounts at a glance so I know whom to chase.</em></p>
+<ul>
+<li>The dashboard shows total outstanding, overdue aging buckets, and
+the top 5 debtors by amount.</li>
+<li>Tapping a debtor opens their invoices and offers a one-tap "Send
+reminder".</li>
+</ul>
+<h2 id="7-user-flow-mvp">7. User flow (MVP)</h2>
+<pre><code>Sign up → TRN lookup → Company profile → (background ASP connection)
+   → Dashboard (empty state: &quot;Create your first e-invoice&quot;)
+   → New invoice → Customer → Line items → Review (VAT, validation ✓)
+   → Send (email / WhatsApp, with pay-link)
+   → Status timeline → Paid ✓ → Dashboard updates</code></pre>
+<p>See the clickable version: <strong><a href="../fawtar/">Fawtar
+prototype</a></strong></p>
+<h2 id="8-business-model-assumption">8. Business model
+<strong>[Assumption]</strong></h2>
+<table>
+<thead>
+<tr class="header">
+<th>Plan</th>
+<th>Price</th>
+<th>Includes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Starter</td>
+<td>Free</td>
+<td>Up to 10 e-invoices/month, pay-links</td>
+</tr>
+<tr class="even">
+<td>Growth</td>
+<td>AED 99/month</td>
+<td>Unlimited invoices, reminders, Arabic templates, 3 users</td>
+</tr>
+<tr class="odd">
+<td>Bookkeeper</td>
+<td>AED 49 per client/month</td>
+<td>Multi-company view</td>
+</tr>
+<tr class="even">
+<td><strong>Payments</strong></td>
+<td>Per-transaction fee on pay-link volume</td>
+<td>Main revenue driver at scale</td>
+</tr>
+</tbody>
+</table>
+<p>Rationale: compliance is a must-have but quickly becomes a commodity,
+so price it low to win the switching moment. The real margin comes from
+payments and, later, financing.</p>
+<h2 id="9-dependencies--risks">9. Dependencies &amp; risks</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Risk</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ASP partnership or accreditation timeline</td>
+<td>Can't go live for the deadline</td>
+<td>Partner with an existing accredited ASP for v1 instead of becoming
+one; decide by Feb 2027</td>
+</tr>
+<tr class="even">
+<td>Regulatory spec changes (data fields, formats)</td>
+<td>Rework</td>
+<td>Validation rules kept as configuration, not code; monitor MoF
+guidance</td>
+</tr>
+<tr class="odd">
+<td>Payment-gateway licensing (CBUAE)</td>
+<td>Payments delayed</td>
+<td>Use a licensed PSP partner; Fawtar acts as the technical layer</td>
+</tr>
+<tr class="even">
+<td>Low trust in a new brand for "tax"</td>
+<td>Slow adoption</td>
+<td>Distribute through bookkeepers and free-zone authorities; show a
+"compliant" badge</td>
+</tr>
+<tr class="odd">
+<td>Arabic/RTL quality</td>
+<td>Poor UX for a key segment</td>
+<td>Native Arabic review in design QA</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-launch-plan">10. Launch plan</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Date</th>
+<th>Milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Discovery</td>
+<td>Jan 2027</td>
+<td>20 SME + 8 bookkeeper interviews; validate assumptions</td>
+</tr>
+<tr class="even">
+<td>Beta</td>
+<td>Apr 2027</td>
+<td>50 SMEs through 3 bookkeeping firms</td>
+</tr>
+<tr class="odd">
+<td>GA</td>
+<td>Jun 2027</td>
+<td>Public launch ahead of the 1 July 2027 mandate</td>
+</tr>
+<tr class="even">
+<td>v2</td>
+<td>Q4 2027</td>
+<td>Invoice financing (get paid on day 1 against verified e-invoices),
+AP / purchase invoices</td>
+</tr>
+</tbody>
+</table>
+<p><strong>v2 insight:</strong> once an invoice is a structured,
+network-verified e-invoice, it becomes a much better asset to lend
+against. That makes Fawtar's data the foundation for an SME
+invoice-financing product.</p>
+<h2 id="11-open-questions">11. Open questions</h2>
+<ol type="1">
+<li>Build our own ASP accreditation in year 2, or stay a partner
+indefinitely?</li>
+<li>Should reminders use WhatsApp Business API from day one (cost) or
+start with email?</li>
+<li>Free-zone vs. mainland companies: any difference in onboarding
+data?</li>
+</ol>
+<hr />
+<h3 id="sources">Sources</h3>
+<ul>
+<li>KPMG, <em>UAE: Phased implementation of e-invoicing beginning
+January 1, 2027</em> (Jul 2026)</li>
+<li>BDO, <em>United Arab Emirates e-invoicing: the regulatory build-out
+and the road ahead</em></li>
+<li>Tradeshift, <em>The UAE's E-Invoicing Mandate: The Voluntary Phase
+Is Live</em> (Jul 2026): MoF position that unstructured formats are not
+e-invoices; B2C out of scope</li>
+<li>Gulf News, <em>UAE launches e-invoicing pilot phase</em> (5-corner
+model)</li>
+</ul>
+</main>
+<footer>© 2027 Nabeel Munir · Senior Product Manager · Dubai, UAE · <a href="mailto:nabeel.munir@outlook.com">nabeel.munir@outlook.com</a></footer>
+</body></html>

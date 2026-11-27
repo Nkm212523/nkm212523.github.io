@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fawtar — Clickable Prototype | Nabeel Munir</title>
+<meta name="description" content="Concept prototype: e-invoicing and get-paid app for UAE SMEs. Designed by Nabeel Munir, Senior Product Manager.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--brand:#0F766E;--brand-d:#115E59;--brand-l:#E6F4F2;--ink:#0F172A;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--red:#DC2626;--amber:#D97706;--green:#16A34A;--navy:#1F3864}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#EEF2F7;min-height:100vh;-webkit-font-smoothing:antialiased}
+  .page{display:grid;grid-template-columns:1fr 400px;gap:56px;max-width:1080px;margin:0 auto;padding:40px 24px;align-items:start}
+  .side h1{font-size:40px;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+  .side .kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+  .side p{color:var(--muted);margin:16px 0;font-size:16px;line-height:1.6;max-width:480px}
+  .side .links{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 28px}
+  .side a.b{padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid var(--line);color:var(--navy);background:#fff}
+  .side a.b.p{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .steps{list-style:none;display:grid;gap:8px;font-size:14px}
+  .steps li{display:flex;gap:10px;align-items:center;color:var(--muted)}
+  .steps li b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--muted);flex:none}
+  .steps li.on{color:var(--ink);font-weight:600}
+  .steps li.on b{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .steps li.done b{background:var(--brand-l);color:var(--brand);border-color:var(--brand-l)}
+  .note{margin-top:28px;font-size:13px;color:var(--muted);background:#fff;border:1px dashed #CBD5E1;padding:12px 14px;border-radius:10px;max-width:480px}
+
+  .phone{width:390px;height:800px;background:var(--bg);border-radius:44px;border:10px solid #0F172A;overflow:hidden;position:sticky;top:24px;box-shadow:0 30px 60px rgba(15,23,42,.25);display:flex;flex-direction:column}
+  .status{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:13px;font-weight:600;background:#fff}
+  .screen{flex:1;overflow-y:auto;display:none;flex-direction:column}
+  .screen.on{display:flex}
+  .bar{background:#fff;padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex:none}
+  .bar h2{font-size:17px;flex:1}
+  .back{border:none;background:none;font-size:22px;cursor:pointer;color:var(--ink);line-height:1}
+  .body{padding:20px;display:flex;flex-direction:column;gap:14px;flex:1}
+  .foot{padding:16px 20px 22px;background:#fff;border-top:1px solid var(--line);flex:none}
+  .btn{width:100%;padding:15px;border-radius:12px;border:none;font:600 16px Inter,sans-serif;cursor:pointer;background:var(--brand);color:#fff;transition:.15s}
+  .btn:hover{background:var(--brand-d)}
+  .btn.sec{background:#fff;color:var(--brand);border:1.5px solid var(--line)}
+  .btn:disabled{background:#CBD5E1;cursor:not-allowed}
+  label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
+  input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font:500 15px Inter,sans-serif;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--brand)}
+  input.err{border-color:var(--red);background:#FEF2F2}
+  .errmsg{color:var(--red);font-size:12px;margin-top:5px;display:none}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .muted{color:var(--muted);font-size:13px}
+  .pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .pill.paid{background:#DCFCE7;color:var(--green)} .pill.over{background:#FEE2E2;color:var(--red)} .pill.sent{background:#E0F2FE;color:#0369A1} .pill.due{background:#FEF3C7;color:var(--amber)}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--brand);letter-spacing:-.02em}
+  .logo i{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px}
+  .hero-num{font-size:34px;font-weight:800;letter-spacing:-.03em}
+  .aging{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .aging div{background:var(--bg);border-radius:10px;padding:10px}
+  .aging b{display:block;font-size:13px;white-space:nowrap}
+  .aging span{font-size:11px;color:var(--muted)}
+  .inv{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .inv:last-child{border-bottom:none}
+  .inv b{font-size:14px;display:block}
+  .total-box{background:var(--brand-l);border-radius:12px;padding:14px 16px}
+  .total-box .row{font-size:14px;padding:3px 0}
+  .total-box .row.big{font-size:18px;font-weight:800;border-top:1px solid #B7DDD8;margin-top:6px;padding-top:9px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:6px 0}
+  .check i{font-style:normal;color:var(--green);font-weight:800}
+  .timeline{display:grid;gap:0}
+  .t{display:flex;gap:12px;align-items:flex-start;padding-bottom:16px;position:relative}
+  .t::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--line)}
+  .t:last-child::before{display:none}
+  .t i{width:24px;height:24px;border-radius:50%;background:var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff;z-index:1}
+  .t.ok i{background:var(--green)}
+  .t.wait i{background:#fff;border:2px dashed #CBD5E1}
+  .t b{font-size:14px;display:block}
+  .link-box{display:flex;gap:8px;align-items:center;background:var(--bg);border:1.5px dashed #CBD5E1;border-radius:10px;padding:10px 12px;font-size:13px;font-family:ui-monospace,monospace;color:var(--brand-d)}
+  .qr{width:92px;height:92px;flex:none;background:
+    conic-gradient(from 90deg at 30% 30%,#0F172A 25%,transparent 0) 0 0/18px 18px,
+    linear-gradient(#fff,#fff);border:6px solid #fff;outline:1px solid var(--line);border-radius:8px}
+  .paybtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 15px Inter,sans-serif;cursor:pointer;margin-bottom:10px}
+  .paybtn.apple{background:#000;color:#fff;border-color:#000}
+  .toast{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
+  .toast.show{opacity:1}
+  .phone{position:sticky}
+  .center{text-align:center;align-items:center;justify-content:center}
+  .bigcheck{width:84px;height:84px;border-radius:50%;background:#DCFCE7;color:var(--green);display:grid;place-items:center;font-size:42px;font-weight:800;margin:20px auto 8px}
+  .tabs{display:flex;gap:6px;background:#fff;padding:8px 12px 18px;border-top:1px solid var(--line);flex:none}
+  .tabs button{flex:1;border:none;background:none;font:600 11px Inter,sans-serif;color:var(--muted);padding:6px;cursor:pointer}
+  .tabs button.on{color:var(--brand)}
+  .tabs button span{display:block;font-size:18px;margin-bottom:2px}
+  .lang{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px;font:600 12px Inter,sans-serif;color:var(--muted)}
+  @media (max-width:900px){.page{grid-template-columns:1fr;justify-items:center}.side{max-width:400px}.phone{position:relative;top:0}}
+  @media (max-width:430px){.page{padding:0}.side{padding:24px 20px}.phone{width:100%;height:100vh;border:none;border-radius:0}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="side">
+    <p class="kicker">Concept prototype · Portfolio sample</p>
+    <h1>Fawtar: e-invoicing that gets UAE SMEs paid.</h1>
+    <p>UAE businesses under AED 50M revenue must issue structured e-invoices from 1 July 2027. Fawtar turns that compliance deadline into faster cash: a compliant invoice in under a minute, with a pay-link on every invoice.</p>
+    <div class="links">
+      <a class="b p" href="../work/fawtar-prd.html">Read the PRD</a>
+      <a class="b" href="../">← Back to portfolio</a>
+    </div>
+    <ol class="steps" id="steps">
+      <li data-s="0"><b>1</b>Onboard with your TRN</li>
+      <li data-s="1"><b>2</b>See who owes you</li>
+      <li data-s="2"><b>3</b>Create a compliant invoice</li>
+      <li data-s="3"><b>4</b>Validate &amp; send with pay-link</li>
+      <li data-s="4"><b>5</b>Track delivery status</li>
+      <li data-s="5"><b>6</b>Customer pays by link</li>
+      <li data-s="6"><b>7</b>Auto-reconciled ✓</li>
+    </ol>
+    <p class="note">Fictional product designed by <b>Nabeel Munir</b> to show product thinking end to end. Data is made up, and no real e-invoicing network or payment is connected.</p>
+  </div>
+
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+
+    <!-- 0 onboarding -->
+    <section class="screen on" id="s0">
+      <div class="body">
+        <div class="row" style="margin-top:8px"><div class="logo"><i>ف</i>Fawtar</div><button class="lang" onclick="toast('Arabic (RTL) is in the MVP scope, F8 in the PRD')">العربية</button></div>
+        <h2 style="font-size:26px;letter-spacing:-.02em;margin-top:18px">Get e-invoicing ready in 2 minutes</h2>
+        <p class="muted" style="font-size:14px">We handle the Accredited Service Provider (ASP) connection for you, so you never touch the tech.</p>
+        <div><label>Your Tax Registration Number (TRN)</label><input id="trn" value="100 2345 6789 0003" inputmode="numeric"></div>
+        <div class="card" id="trnCard" style="display:none">
+          <div class="row"><div><b style="font-size:15px">Al Noor Trading LLC</b><div class="muted">Dubai Mainland · VAT registered</div></div><span class="pill paid">Verified</span></div>
+        </div>
+        <div class="check"><i>✓</i>Phase 2 (revenue &lt; AED 50M): go-live 1 July 2027</div>
+        <div class="check"><i>✓</i>Invoices sent in the structured format the MoF requires</div>
+      </div>
+      <div class="foot"><button class="btn" id="trnBtn" onclick="verifyTrn()">Verify TRN</button></div>
+    </section>
+
+    <!-- 1 dashboard -->
+    <section class="screen" id="s1">
+      <div class="bar"><div class="logo" style="font-size:18px"><i style="width:28px;height:28px;font-size:15px">ف</i>Fawtar</div><span style="flex:1"></span><span class="muted">Al Noor Trading</span></div>
+      <div class="body">
+        <div class="card">
+          <div class="muted">Total outstanding</div>
+          <div class="hero-num" id="outstanding">AED 84,250</div>
+          <div class="aging">
+            <div><b>AED 41,000</b><span>Not yet due</span></div>
+            <div><b style="color:var(--amber)" id="ag2">AED 30,850</b><span>1–30 days late</span></div>
+            <div><b style="color:var(--red)">AED 12,400</b><span>30+ days late</span></div>
+          </div>
+        </div>
+        <div class="row"><b>Recent invoices</b><span class="muted" id="paidThisMonth">Paid this month: AED 56,300</span></div>
+        <div class="card" id="invList" style="padding:4px 16px">
+          <div class="inv"><div><b>Gulf Build Materials</b><span class="muted">INV-1043 · due 12 Jan</span></div><div style="text-align:right"><b>AED 18,500</b><span class="pill sent">Delivered</span></div></div>
+          <div class="inv"><div><b>Marina Interiors FZ-LLC</b><span class="muted">INV-1041 · 22 days late</span></div><div style="text-align:right"><b>AED 9,700</b><span class="pill over">Overdue</span></div></div>
+          <div class="inv"><div><b>Desert Bloom Café</b><span class="muted">INV-1039 · paid via link</span></div><div style="text-align:right"><b>AED 3,150</b><span class="pill paid">Paid</span></div></div>
+        </div>
+        <button class="btn sec" onclick="toast('Reminder sent on WhatsApp with pay-link ✓')">Remind Marina Interiors (AED 9,700 overdue)</button>
+      </div>
+      <div class="foot" style="padding-bottom:12px"><button class="btn" onclick="go(2)">＋ New e-invoice</button></div>
+      <div class="tabs"><button class="on"><span>▦</span>Home</button><button onclick="toast('Invoices list: not in this prototype')"><span>▤</span>Invoices</button><button onclick="toast('Customers: not in this prototype')"><span>◎</span>Customers</button><button onclick="toast('Settings: not in this prototype')"><span>⚙</span>Settings</button></div>
+    </section>
+
+    <!-- 2 create -->
+    <section class="screen" id="s2">
+      <div class="bar"><button class="back" onclick="go(1)">‹</button><h2>New e-invoice</h2><span class="muted">INV-1044</span></div>
+      <div class="body">
+        <div><label>Customer</label>
+          <select id="cust" onchange="custChange()">
+            <option value="">Select customer…</option>
+            <option value="ok">Skyline Facilities Mgmt LLC</option>
+            <option value="notrn">Oasis Events (no TRN on file)</option>
+          </select>
+          <div class="errmsg" id="custErr">This is a B2B invoice, so the customer's TRN is required. Add it to send.</div>
+          <input id="custTrn" placeholder="Customer TRN (15 digits)" style="margin-top:8px;display:none" oninput="calc()">
+        </div>
+        <div><label>Description</label><input id="desc" value="Office supplies — Q1 bulk order"></div>
+        <div class="row" style="gap:10px">
+          <div style="flex:1"><label>Qty</label><input id="qty" type="number" value="40" min="1" oninput="calc()"></div>
+          <div style="flex:1.4"><label>Unit price (AED)</label><input id="price" type="number" value="275" min="0" oninput="calc()"></div>
+        </div>
+        <div><label>Payment terms</label><select id="terms"><option>Net 30</option><option>Net 15</option><option>Due on receipt</option></select></div>
+        <div class="total-box">
+          <div class="row"><span>Subtotal</span><span id="sub">AED 11,000.00</span></div>
+          <div class="row"><span>VAT 5% (auto)</span><span id="vat">AED 550.00</span></div>
+          <div class="row big"><span>Total</span><span id="tot">AED 11,550.00</span></div>
+        </div>
+      </div>
+      <div class="foot"><button class="btn" id="reviewBtn" onclick="review()">Review &amp; validate</button></div>
+    </section>
+
+    <!-- 3 review -->
+    <section class="screen" id="s3">
+      <div class="bar"><button class="back" onclick="go(2)">‹</button><h2>Review</h2></div>
+      <div class="body">
+        <div class="card">
+          <div class="row"><div><div class="muted">Bill to</div><b id="rvCust">Skyline Facilities Mgmt LLC</b></div><div style="text-align:right"><div class="muted">Total</div><b id="rvTot" style="font-size:18px">AED 11,550.00</b></div></div>
+        </div>
+        <div class="card">
+          <b style="font-size:14px">E-invoice validation</b>
+          <div class="check"><i>✓</i>Seller &amp; buyer TRNs valid</div>
+          <div class="check"><i>✓</i>VAT calculated correctly (5%)</div>
+          <div class="check"><i>✓</i>All mandatory fields present</div>
+          <div class="check"><i>✓</i>Structured format ready for the e-invoicing network</div>
+        </div>
+        <div class="card">
+          <div class="row"><b style="font-size:14px">Attach pay-link</b><span class="pill paid">ON</span></div>
+          <p class="muted" style="margin-top:6px">Customer can pay by card, Apple Pay or bank transfer. Payments are matched to this invoice automatically.</p>
+        </div>
+        <div><label>Send via</label><select><option>Email + WhatsApp</option><option>Email only</option></select></div>
+      </div>
+      <div class="foot"><button class="btn" onclick="send()">Send e-invoice</button></div>
+    </section>
+
+    <!-- 4 status -->
+    <section class="screen" id="s4">
+      <div class="bar"><button class="back" onclick="go(1)">‹</button><h2>INV-1044</h2><span class="pill sent" id="stPill">Delivered</span></div>
+      <div class="body">
+        <div class="card">
+          <div class="timeline" id="tl">
+            <div class="t ok"><i>✓</i><div><b>Created &amp; validated</b><span class="muted">Today, 9:41</span></div></div>
+            <div class="t ok"><i>✓</i><div><b>Submitted via ASP</b><span class="muted">Today, 9:41</span></div></div>
+            <div class="t ok"><i>✓</i><div><b>Delivered to Skyline Facilities</b><span class="muted">Today, 9:42 · network confirmed</span></div></div>
+            <div class="t wait" id="tView"><i></i><div><b>Viewed by customer</b><span class="muted">Waiting…</span></div></div>
+            <div class="t wait" id="tPaid"><i></i><div><b>Paid</b><span class="muted">Due in 30 days</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <b style="font-size:14px">Pay-link</b>
+          <div class="row" style="margin-top:10px;gap:12px">
+            <div class="qr" aria-label="QR code"></div>
+            <div style="flex:1"><div class="link-box">pay.fawtar.ae/i/1044</div><p class="muted" style="margin-top:8px">Sent by email &amp; WhatsApp</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><button class="btn sec" onclick="go(5)">Preview as customer →</button></div>
+    </section>
+
+    <!-- 5 customer pay -->
+    <section class="screen" id="s5">
+      <div class="bar" style="background:var(--bg)"><button class="back" onclick="go(4)">‹</button><h2 style="font-size:14px;color:var(--muted);font-weight:600">pay.fawtar.ae/i/1044</h2></div>
+      <div class="body">
+        <div class="center" style="display:flex;flex-direction:column;gap:4px;margin-top:6px">
+          <div class="muted">Al Noor Trading LLC requests</div>
+          <div class="hero-num" id="payAmt">AED 11,550.00</div>
+          <div class="muted">INV-1044 · Office supplies — Q1 bulk order</div>
+        </div>
+        <div class="card" style="font-size:14px">
+          <div class="row"><span class="muted">Subtotal</span><span id="pSub">AED 11,000.00</span></div>
+          <div class="row" style="margin-top:4px"><span class="muted">VAT 5%</span><span id="pVat">AED 550.00</span></div>
+          <div class="row" style="margin-top:4px"><span class="muted">Due</span><span>Net 30</span></div>
+        </div>
+        <div style="margin-top:4px">
+          <button class="paybtn apple" onclick="pay('Apple Pay')">Apple Pay</button>
+          <button class="paybtn" onclick="pay('Card')">💳 Pay by card</button>
+          <button class="paybtn" onclick="pay('Bank transfer')">🏦 Bank transfer (auto-reference)</button>
+        </div>
+        <p class="muted" style="text-align:center;font-size:12px">Secured by a licensed payment partner · Download e-invoice (XML / PDF)</p>
+      </div>
+    </section>
+
+    <!-- 6 paid -->
+    <section class="screen" id="s6">
+      <div class="body center" style="display:flex">
+        <div class="bigcheck">✓</div>
+        <h2 style="font-size:24px">Payment received</h2>
+        <p class="muted" id="paidMsg" style="max-width:280px">Skyline Facilities paid AED 11,550.00 by Apple Pay. INV-1044 was marked Paid and reconciled automatically.</p>
+        <div class="card" style="width:100%;text-align:left;margin-top:12px">
+          <div class="row"><span class="muted">Days to paid</span><b>Same day</b></div>
+          <div class="row" style="margin-top:6px"><span class="muted">Manual matching needed</span><b style="color:var(--green)">None</b></div>
+        </div>
+      </div>
+      <div class="foot"><button class="btn" onclick="backToDash()">Back to dashboard</button></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script>
+  let cur=0, total=11550, sub=11000, vat=550, paid=false;
+  const fmt=n=>'AED '+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function go(n){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+    document.getElementById('s'+n).classList.add('on'); cur=n;
+    document.querySelectorAll('#steps li').forEach(li=>{
+      const s=+li.dataset.s; li.className = s===n?'on':(s<n?'done':'');
+    });
+  }
+  function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+  function verifyTrn(){
+    const b=document.getElementById('trnBtn');
+    if(document.getElementById('trnCard').style.display==='block'){go(1);return}
+    b.textContent='Checking…';b.disabled=true;
+    setTimeout(()=>{document.getElementById('trnCard').style.display='block';b.disabled=false;b.textContent='Continue to dashboard'},700);
+  }
+  function custChange(){
+    const v=document.getElementById('cust').value, t=document.getElementById('custTrn');
+    t.style.display = v==='notrn'?'block':'none';
+    document.getElementById('cust').classList.remove('err');
+    document.getElementById('custErr').style.display='none';
+  }
+  function calc(){
+    const q=+document.getElementById('qty').value||0, p=+document.getElementById('price').value||0;
+    sub=q*p; vat=Math.round(sub*5)/100; total=sub+vat;
+    document.getElementById('sub').textContent=fmt(sub);
+    document.getElementById('vat').textContent=fmt(vat);
+    document.getElementById('tot').textContent=fmt(total);
+  }
+  function review(){
+    const c=document.getElementById('cust'), trn=document.getElementById('custTrn');
+    const err=document.getElementById('custErr');
+    if(!c.value){c.classList.add('err');err.textContent='Choose a customer to continue.';err.style.display='block';return}
+    if(c.value==='notrn' && trn.value.replace(/\D/g,'').length!==15){
+      c.classList.add('err');trn.classList.add('err');
+      err.textContent="This is a B2B invoice, so the customer's TRN is required. Enter all 15 digits to send.";err.style.display='block';return}
+    trn.classList.remove('err');
+    if(sub<=0){toast('Add a quantity and price');return}
+    const name=c.options[c.selectedIndex].text.replace(' (no TRN on file)','');
+    document.getElementById('rvCust').textContent=name;
+    document.getElementById('rvTot').textContent=fmt(total);
+    window._cust=name; go(3);
+  }
+  function send(){
+    toast('Submitted to the e-invoicing network ✓');
+    document.querySelector('#tl .t:nth-child(3) b').textContent='Delivered to '+window._cust;
+    ['payAmt'].forEach(id=>document.getElementById(id).textContent=fmt(total));
+    document.getElementById('pSub').textContent=fmt(sub);
+    document.getElementById('pVat').textContent=fmt(vat);
+    go(4);
+  }
+  function pay(m){
+    const tv=document.getElementById('tView'), tp=document.getElementById('tPaid');
+    tv.className='t ok';tv.querySelector('i').textContent='✓';tv.querySelector('.muted').textContent='Today, 9:44';
+    tp.className='t ok';tp.querySelector('i').textContent='✓';tp.querySelector('.muted').textContent='Today, 9:45 · '+m;
+    const pill=document.getElementById('stPill');pill.textContent='Paid';pill.className='pill paid';
+    document.getElementById('paidMsg').textContent=window._cust+' paid '+fmt(total)+' by '+m+'. INV-1044 was marked Paid and reconciled automatically.';
+    if(!paid){
+      paid=true;
+      document.getElementById('invList').insertAdjacentHTML('afterbegin',
+        '<div class="inv"><div><b>'+window._cust+'</b><span class="muted">INV-1044 · paid via '+m+'</span></div><div style="text-align:right"><b>'+fmt(total).replace('.00','')+'</b><span class="pill paid">Paid</span></div></div>');
+      document.getElementById('paidThisMonth').textContent='Paid this month: '+fmt(56300+total).replace('.00','');
+    }
+    go(6);
+  }
+  function backToDash(){go(1);toast('Dashboard updated: INV-1044 paid')}
+  calc();
+</script>
+</body>
+</html>

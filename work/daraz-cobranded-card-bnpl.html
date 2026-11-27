@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daraz Fintech Case Study | Nabeel Munir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F3864;--navy-d:#14264A;--ink:#1A1A1A;--muted:#5B6474;--line:#E3E7EE;--soft:#F5F7FB;--accent:#2F6FEB}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;font-size:16px}
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav div{max-width:860px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+nav a{color:var(--navy);text-decoration:none;font-weight:700}nav a.s{font-weight:500;font-size:14px;color:var(--muted)}
+main{max-width:860px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:clamp(30px,4.5vw,42px);line-height:1.15;letter-spacing:-.03em;color:var(--navy-d);margin:0 0 12px}
+h2{font-size:24px;letter-spacing:-.02em;color:var(--navy-d);margin:48px 0 12px;padding-top:8px}
+h3{font-size:18px;color:var(--navy-d);margin:28px 0 8px}
+a{color:var(--accent)}p,li{color:#2b2f36}
+blockquote{margin:20px 0;padding:14px 18px;background:#EEF4FF;border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
+blockquote p{margin:0;color:var(--navy-d)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy-d);font-weight:700}
+thead:has(th:empty){display:none}
+code{background:var(--soft);padding:2px 6px;border-radius:4px;font-size:14px}
+pre{background:#0F172A;color:#E2E8F0;padding:18px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.6}
+pre code{background:none;color:inherit;padding:0}
+hr{border:none;border-top:1px solid var(--line);margin:40px 0}
+em{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:32px;border-top:1px solid var(--line)}
+</style></head><body>
+<nav><div><a href="../">Nabeel Munir</a><a class="s" href="../#writing">← All work</a></div></nav>
+<main>
+<h1
+id="case-study-building-darazs-fintech-layer-with-pakistans-first-e-commerce-co-branded-card-and-bnpl">Case
+Study: Building Daraz's Fintech Layer, with Pakistan's First E-Commerce
+Co-Branded Card and BNPL</h1>
+<p><em>Nabeel Munir · Senior Product Manager, Fintech &amp; Payments ·
+Daraz (Alibaba Group) · Dec 2023 – Apr 2024</em></p>
+<blockquote>
+<p>🟡 <strong>Before publishing:</strong> fill in the sections marked
+🟡, then delete this note. Share only figures Daraz has made public or
+that you're allowed to disclose; where unsure, use relative numbers ("2×
+sign-ups vs. target") instead of absolutes.</p>
+</blockquote>
+<hr />
+<h2 id="tldr">TL;DR</h2>
+<p>Pakistan's e-commerce ran mostly on
+<strong>cash-on-delivery</strong>, which drives up returns, delivery
+cost and cash-handling risk. I worked on Daraz's fintech layer to shift
+customers to digital payments and give them reasons to stay. I
+<strong>co-launched Pakistan's first e-commerce co-branded card with
+VISA and banking partners</strong>, ran <strong>stakeholder alignment
+and PMO for the Buy Now, Pay Later rollout</strong>, and owned the
+<strong>go-to-market for Scan &amp; Pay</strong>. Together with the
+gamified loyalty program, these products contributed to a <strong>10%
+increase in digital payment transactions</strong> and a <strong>20%
+increase in market share</strong> for the payments offering.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Outcome</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Co-branded card</td>
+<td>Pakistan's first e-commerce co-branded card, launched with VISA + 🟡
+<em>[bank partner(s)]</em></td>
+</tr>
+<tr class="even">
+<td>Digital payments</td>
+<td><strong>+10%</strong> digital payment transactions (Scan &amp; Pay
+GTM)</td>
+</tr>
+<tr class="odd">
+<td>Market share</td>
+<td><strong>+20%</strong> 🟡 <em>[clarify: share of what, e.g. digital
+wallet payments on Daraz / in the market]</em></td>
+</tr>
+<tr class="even">
+<td>Cash operations</td>
+<td><strong>−15%</strong> cash-management cost (cash deposit machine
+network for riders)</td>
+</tr>
+<tr class="odd">
+<td>BNPL</td>
+<td>Rolled out 🟡 <em>[date / # merchants / % of eligible
+orders]</em></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-context">1. Context</h2>
+<ul>
+<li><strong>Market:</strong> e-commerce in Pakistan was dominated by
+cash-on-delivery. COD means higher refusal and return rates, slower cash
+cycles and riders carrying large amounts of cash.</li>
+<li><strong>Customer:</strong> many shoppers had no credit card. Those
+who did had little reason to use it on Daraz rather than paying cash at
+the door.</li>
+<li><strong>Business goal:</strong> 🟡 <em>[e.g., raise the share of
+prepaid orders from X% to Y% by year-end; reduce cost per order; grow
+Daraz wallet adoption]</em></li>
+</ul>
+<h2 id="2-my-role">2. My role</h2>
+<p>Senior Product Manager for Fintech &amp; Payments. I owned 🟡
+<em>[product areas]</em> and worked with 🟡 <em>[teams: engineering,
+design, risk, legal/compliance, marketing, bank partnership leads,
+Alibaba group teams]</em>.</p>
+<ul>
+<li><strong>Co-branded card:</strong> co-led the launch with VISA and
+the bank partner(s), from value proposition to rewards design to the
+in-app journey</li>
+<li><strong>BNPL:</strong> led stakeholder alignment and the PMO for the
+rollout across 🟡 <em>[N]</em> teams</li>
+<li><strong>Scan &amp; Pay:</strong> owned the go-to-market strategy for
+QR-based payments</li>
+<li><strong>Loyalty:</strong> led creation of a gamified coins program
+linked to the in-app games section</li>
+</ul>
+<h2 id="3-the-problem-framed-as-a-pm">3. The problem, framed as a
+PM</h2>
+<blockquote>
+<p><em>How might we make paying digitally on Daraz feel <strong>safer,
+more rewarding and easier than cash</strong>, for customers who have
+never had a reason to switch?</em></p>
+</blockquote>
+<p>Three barriers came out of 🟡 <em>[discovery method: user interviews
+/ survey / funnel data / CS tickets]</em>:</p>
+<ol type="1">
+<li><strong>Access:</strong> no card, or a card that's hard to get →
+<em>co-branded card, BNPL</em></li>
+<li><strong>Motivation:</strong> cash is "free", while digital has no
+visible benefit → <em>rewards, coins, card cashback</em></li>
+<li><strong>Trust and habit:</strong> fear of fraud and refunds →
+<em>familiar brands (VISA, a big bank), clear refunds, small first
+transactions (QR)</em></li>
+</ol>
+<h2 id="4-solution">4. Solution</h2>
+<h3 id="41-co-branded-card-daraz--visa---bank">4.1 Co-branded card
+(Daraz × VISA × 🟡 bank)</h3>
+<ul>
+<li><strong>Value proposition:</strong> 🟡 <em>[e.g., X% cashback in
+Daraz credit, free shipping, exclusive 11.11 deals]</em></li>
+<li><strong>Key product decisions:</strong>
+<ul>
+<li>Rewards paid as <strong>Daraz credit</strong>, which brings
+customers back and makes the economics work for both partners. 🟡
+<em>confirm</em></li>
+<li><strong>In-app application journey</strong> instead of a branch
+visit 🟡 <em>confirm</em></li>
+<li>Joint marketing calendar built around big sales events (11.11,
+12.12)</li>
+</ul></li>
+<li><strong>Partnership work:</strong> aligning three organisations with
+different goals. The bank wanted card sign-ups and spending, VISA wanted
+transaction volume, and Daraz wanted more frequent shopping and prepaid
+orders. The deal worked because the reward currency (Daraz credit)
+served all three.</li>
+</ul>
+<h3 id="42-buy-now-pay-later">4.2 Buy Now, Pay Later</h3>
+<ul>
+<li><strong>My role:</strong> stakeholder alignment and PMO. I set up
+the operating rhythm, decision log, risks and dependencies across 🟡
+<em>[product, risk, finance, legal, partner]</em>.</li>
+<li><strong>Key decisions:</strong> 🟡 <em>[eligibility rules,
+instalment options, which categories/price bands first, partner vs.
+in-house credit]</em></li>
+<li><strong>Rollout:</strong> 🟡 <em>[phased: % of users,
+categories]</em></li>
+</ul>
+<h3 id="43-scan--pay-qr-payments">4.3 Scan &amp; Pay (QR payments)</h3>
+<ul>
+<li>GTM for QR-based payments, a low-friction first digital
+transaction.</li>
+<li><strong>GTM levers:</strong> 🟡 <em>[launch offers, merchant/rider
+onboarding, in-app placement, campaigns]</em></li>
+<li><strong>Result:</strong> <strong>+10% digital payment
+transactions</strong></li>
+</ul>
+<h3 id="44-supporting-levers">4.4 Supporting levers</h3>
+<ul>
+<li><strong>Gamified loyalty program:</strong> coins earned on purchases
+and used in the in-app games section to increase session time and
+retention.</li>
+<li><strong>Cash deposit machine network for riders:</strong> where cash
+remained, we made handling it cheaper and safer (<strong>−15%
+cash-management cost</strong>).</li>
+</ul>
+<h2 id="5-how-i-measured-success">5. How I measured success</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Metric</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>North star</td>
+<td>Share of orders paid digitally 🟡 <em>[before → after]</em></td>
+</tr>
+<tr class="even">
+<td>Card</td>
+<td>Applications, approval rate, activation within 30 days, spend on
+Daraz per card 🟡</td>
+</tr>
+<tr class="odd">
+<td>BNPL</td>
+<td>Adoption on eligible orders, repayment rate 🟡</td>
+</tr>
+<tr class="even">
+<td>QR</td>
+<td>Digital payment transactions <strong>(+10%)</strong></td>
+</tr>
+<tr class="odd">
+<td>Business</td>
+<td>Market share <strong>(+20%)</strong>, cash-ops cost
+<strong>(−15%)</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-what-went-wrong-and-what-i-changed">6. What went wrong, and
+what I changed</h2>
+<p>🟡 <em>Recruiters love this section. Add one or two honest examples,
+for instance:</em></p>
+<ul>
+<li><em>"Approval rates for the card were lower than expected because…
+so we…"</em></li>
+<li><em>"Partner timelines slipped by X weeks; I re-planned the launch
+around 11.11 instead of…"</em></li>
+</ul>
+<h2 id="7-learnings">7. Learnings</h2>
+<ol type="1">
+<li><strong>In fintech partnerships, design for every partner's
+goal.</strong> A product succeeds when the bank, the network and the
+platform each win.</li>
+<li><strong>Start with the smallest trust-building transaction.</strong>
+QR payments and small first purchases build digital habits more cheaply
+than a big launch.</li>
+<li><strong>PMO is product work.</strong> On BNPL, the hardest part was
+getting many teams to make decisions in the right order, not the feature
+list.</li>
+</ol>
+<h2 id="8-how-this-applies-to-uae-fintech">8. How this applies to UAE
+fintech</h2>
+<p>The Gulf has the same building blocks, including BNPL (Tabby,
+Tamara), co-branded cards and QR payments, plus a large unbanked or
+underbanked worker segment. I've built this stack from zero in a
+cash-first market and can bring that playbook to UAE payments, wallets
+and embedded finance.</p>
+<hr />
+<p><em>Related: <a href="tabby-teardown.html">Tabby teardown</a> · <a
+href="fawtar-prd.html">Fawtar PRD</a></em></p>
+</main>
+<footer>© 2027 Nabeel Munir · Senior Product Manager · Dubai, UAE · <a href="mailto:nabeel.munir@outlook.com">nabeel.munir@outlook.com</a></footer>
+</body></html>
