@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diyafa — No-App Hotel Check-In Prototype | Nabeel Munir</title>
+<meta name="description" content="Concept prototype: hotel check-in with no app download. A WhatsApp link, check-in in the browser, and the room key in the phone's wallet. Research-backed. By Nabeel Munir, Senior Product Manager.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+<style>
+  :root{--brand:#0C4A6E;--brand-d:#082F49;--brand-l:#E0F2FE;--gold:#CA8A04;--chat:#ECE5DD;--out:#DCF8C6}
+  .evidence{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:500px;margin-bottom:22px;font-size:13px;line-height:1.5}
+  .evidence b.h{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .evidence li{margin:0 0 8px 16px}
+  .evidence .q{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;margin-left:4px;white-space:nowrap}
+  .q.ind{background:#DCFCE7;color:#166534}.q.ven{background:#FEF3C7;color:#92400E}
+  .evidence a{color:var(--brand);font-weight:600}
+  /* messaging */
+  .chathead{background:#075E54;color:#fff;padding:12px 16px;display:flex;gap:10px;align-items:center;flex:none}
+  .chathead .av{width:36px;height:36px;border-radius:50%;background:#fff;color:#075E54;display:grid;place-items:center;font-weight:800}
+  .wa{flex:1;background:var(--chat);padding:14px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;min-height:0}
+  .b-in,.b-out{max-width:82%;padding:8px 10px;border-radius:10px;font-size:14px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:fadeUp .25s ease}
+  .b-in{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+  .b-out{background:var(--out);align-self:flex-end;border-top-right-radius:2px}
+  .b-in .t,.b-out .t{display:block;text-align:right;font-size:10px;color:#64748B;margin-top:2px}
+  .linkprev{display:block;background:#F1F5F9;border-radius:8px;padding:8px;margin-top:6px;border-left:3px solid var(--brand);cursor:pointer;text-decoration:none;color:var(--ink)}
+  .linkprev b{display:block;font-size:13px}
+  .linkprev span{font-size:12px;color:var(--brand)}
+  .waday{align-self:center;background:#E1F3FB;font-size:11px;padding:3px 10px;border-radius:6px;color:#334155}
+  .wabar{display:flex;gap:8px;padding:8px 10px;background:#F0F0F0;flex:none}
+  .wabar .inp{flex:1;background:#fff;border-radius:20px;padding:10px 14px;font-size:14px;color:#94A3B8}
+  .wabar button{width:40px;height:40px;border-radius:50%;border:none;background:#075E54;color:#fff;font-size:16px;cursor:pointer}
+  .qr{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#F0F0F0;border-top:1px solid #E2E8F0;flex:none}
+  .qr button{border:1.5px solid #075E54;color:#075E54;background:#fff;border-radius:999px;padding:7px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+  /* browser */
+  .urlbar{background:#F1F5F9;padding:8px 12px;flex:none;border-bottom:1px solid var(--line)}
+  .urlbar div{background:#fff;border-radius:8px;padding:7px 12px;font-size:12px;color:#334155;display:flex;gap:6px;align-items:center}
+  .scan{height:120px;border-radius:12px;border:2px dashed #94A3B8;display:grid;place-items:center;background:var(--bg);position:relative;overflow:hidden;text-align:center;font-size:13px;color:var(--muted)}
+  .scan .line{position:absolute;left:0;right:0;height:3px;background:var(--gold);box-shadow:0 0 12px var(--gold);top:0;animation:sc 1.2s linear infinite;display:none}
+  .scan.on .line{display:block}
+  @keyframes sc{to{top:100%}}
+  .ok{display:flex;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+  .ok i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#E2E8F0;display:grid;place-items:center;font-size:12px;color:#fff;flex:none}
+  .ok.done i{background:var(--green)}
+  /* wallet */
+  .wallet{flex:1;background:#000;color:#fff;padding:18px 16px;display:flex;flex-direction:column;gap:14px;min-height:0;overflow-y:auto}
+  .wallet h3{font-size:28px;font-weight:800}
+  .pass{border-radius:16px;padding:16px;background:linear-gradient(150deg,#0C4A6E,#082F49);border:1px solid rgba(255,255,255,.15)}
+  .pass .row{color:#BAE6FD;font-size:12px}
+  .pass b.big{font-size:30px;display:block;margin:10px 0 2px;letter-spacing:-.02em}
+  .ghost{border-radius:16px;height:54px;background:#1F2937;padding:12px 16px;font-size:13px;color:#9CA3AF;margin-top:-34px;position:relative;z-index:-1}
+  .addw{background:#000;color:#fff;border:1px solid #fff;border-radius:10px;padding:13px;font:600 15px Inter,sans-serif;width:100%;cursor:pointer}
+  .tap{width:110px;height:110px;margin:4px auto 0;border-radius:50%;border:3px solid #374151;display:grid;place-items:center;font-size:36px;cursor:pointer;transition:.2s}
+  .tap.unlock{border-color:#4ADE80;background:rgba(74,222,128,.12)}
+  /* funnel */
+  .fun{display:grid;gap:8px;margin-top:8px}
+  .fun .fr{display:grid;grid-template-columns:96px 1fr 40px;gap:8px;align-items:center;font-size:12px}
+  .fun .bar2{height:18px;border-radius:5px;background:var(--brand)}
+  .fun .bar2.b{background:#94A3B8}
+  .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi b{display:block;font-size:22px;letter-spacing:-.02em}
+  .lbl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);background:#FEF3C7;padding:2px 6px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="side">
+    <p class="kicker">Concept prototype · Hospitality tech · Research-backed</p>
+    <h1>Diyafa: hotel check-in with nothing to download.</h1>
+    <p class="lead">Hotels already offer mobile check-in, but most one-time guests never use it because they won't install an app for one stay. Diyafa removes the app: a WhatsApp message, check-in in the browser, and the room key in the phone's own wallet.</p>
+    <div class="evidence">
+      <b class="h">Why this problem (from my desk research)</b>
+      <ul>
+        <li>Major chains already offer app-based digital check-in, so a "hotel app" isn't new <span class="q ind">Independent</span></li>
+        <li>An industry source told CoStar mobile check-in adoption "remains low" <span class="q ind">Independent</span></li>
+        <li>App adoption for one-time guests is said to be in single digits <span class="q ven">Vendor claim, unverified</span></li>
+        <li>Resorts World Las Vegas moved to a web link + Apple Wallet key with no app <span class="q ind">Independent</span></li>
+        <li>WhatsApp reaches an estimated 90%+ of UAE internet users <span class="q ven">Estimate</span></li>
+      </ul>
+      <a href="../work/diyafa-research.html">Read the full research, sources &amp; open assumptions →</a>
+    </div>
+    <div class="brief">
+      <div><b>Reframed problem</b>How might we get one-time guests to check in digitally without asking them to install anything?</div>
+      <div><b>North-star metric</b>Digital check-in rate among non-loyalty guests (pilot target ≥ 30%)</div>
+      <div><b>Guardrails</b>Guest satisfaction no lower than desk check-in · zero failed unlocks without a fallback</div>
+    </div>
+    <div class="links"><a class="b" href="../#prototypes">← All prototypes</a></div>
+    <ol class="steps" id="steps">
+      <li data-s="0"><b>1</b>WhatsApp message, not an app</li>
+      <li data-s="1"><b>2</b>Check in in the browser</li>
+      <li data-s="2"><b>3</b>Key straight into the wallet</li>
+      <li data-s="3"><b>4</b>Requests by chat, routed to teams</li>
+      <li data-s="4"><b>5</b>Check out from the chat</li>
+      <li data-s="5"><b>6</b>Hotel view: adoption funnel</li>
+    </ol>
+    <p class="note">Fictional hotel by <b>Nabeel Munir</b>. Funnel numbers in the hotel view are illustrative pilot targets, not results. Wallet keys require door locks that support them, and guest registration rules vary by emirate.</p>
+  </div>
+
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+
+    <!-- 0 whatsapp pre-arrival -->
+    <section class="screen on" id="s0">
+      <div class="chathead"><div class="av">D</div><div><b style="font-size:15px">Diyafa Marina Hotel</b><div style="font-size:12px;opacity:.85">Business account ✓</div></div></div>
+      <div class="wa" id="wa0">
+        <div class="waday">Tuesday</div>
+        <div class="b-in">Hi Sara 👋 Your stay at <b>Diyafa Marina</b> is in 2 days (Thu 14 – Sun 17 Jan).<br><br>Check in now in about 60 seconds, so you can <b>skip the front desk</b> and go straight to your room. No app needed.
+          <a class="linkprev" onclick="go(1)"><b>Check in online · Diyafa Marina</b><span>diyafa.ae/c/48213</span></a><span class="t">10:02</span></div>
+      </div>
+      <div class="qr"><button onclick="go(1)">Check in now</button><button onclick="toast('Fine. Reception will be ready for you.')">I'll do it at the desk</button></div>
+    </section>
+
+    <!-- 1 web check-in -->
+    <section class="screen" id="s1">
+      <div class="urlbar"><div>🔒 diyafa.ae/c/48213</div></div>
+      <div class="body">
+        <div><b style="font-size:20px">Check in · Diyafa Marina</b><div class="muted">Deluxe King · 14–17 Jan · no account or password needed</div></div>
+        <div class="scan" id="scan"><div class="line"></div><div id="scanTxt">📷 Passport or Emirates ID</div></div>
+        <div class="row" style="gap:8px"><button class="btn sec" style="padding:11px;font-size:14px" onclick="scanId()">Scan document</button><button class="btn sec" style="padding:11px;font-size:14px" onclick="scanId(true)">UAE PASS</button></div>
+        <div class="card" style="padding:12px 14px">
+          <div class="ok" id="c1"><i>✓</i>Identity verified (needed for guest registration)</div>
+          <div class="ok done"><i>✓</i>Card on file from your booking</div>
+          <div class="ok" id="c3"><i>✓</i><label style="margin:0;font-weight:500;color:var(--ink);font-size:14px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="terms" onchange="chk()" style="width:auto"> I accept the hotel terms</label></div>
+        </div>
+        <div class="card" style="padding:12px 14px">
+          <div class="row"><b style="font-size:14px">🌊 Sea-view upgrade</b><b style="color:var(--brand)">+AED 180/night</b></div>
+          <div class="muted" style="margin:4px 0 8px">3 left for your dates. Optional; it doesn't slow check-in down.</div>
+          <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin:0"><input type="checkbox" id="upg" style="width:auto"> Add upgrade</label>
+        </div>
+      </div>
+      <div class="foot"><button class="btn" id="ciBtn" disabled onclick="done1()">Finish check-in</button></div>
+    </section>
+
+    <!-- 2 wallet -->
+    <section class="screen" id="s2">
+      <div class="wallet">
+        <div class="row"><h3>Wallet</h3><span style="color:#9CA3AF;font-size:13px">Added just now</span></div>
+        <div class="pass">
+          <div class="row"><span style="font-weight:700;letter-spacing:.1em">DIYAFA MARINA</span><span>Thu 14 Jan</span></div>
+          <b class="big" id="room">Room 1407</b>
+          <div style="font-size:13px;color:#E0F2FE" id="rtype">Deluxe King · Floor 14</div>
+          <div class="row" style="margin-top:14px"><span>Check-out</span><span id="coTime">Sun 17 Jan, 12:00</span></div>
+        </div>
+        <div class="ghost">Boarding pass · DXB</div>
+        <div class="tap" id="tap" onclick="unlock()">📱</div>
+        <div style="text-align:center;font-size:13px;color:#D1D5DB" id="tapTxt">Hold near the door lock. Works even with low battery (Express Mode)</div>
+      </div>
+      <div class="foot" style="background:#000;border-top:1px solid #1F2937"><button class="btn" style="background:#fff;color:#000" onclick="go(3)">Next: during the stay</button></div>
+    </section>
+
+    <!-- 3 in-stay chat -->
+    <section class="screen" id="s3">
+      <div class="chathead"><div class="av">D</div><div><b style="font-size:15px">Diyafa Marina Hotel</b><div style="font-size:12px;opacity:.85">Replies in minutes</div></div></div>
+      <div class="wa" id="wa3">
+        <div class="waday">Thursday</div>
+        <div class="b-in">Welcome to <span id="rm3">Room 1407</span>, Sara 🌙 Just message here if you need anything. Our team sees it right away.<span class="t">16:12</span></div>
+      </div>
+      <div class="qr" id="qr3"><button onclick="ask('Can I get 2 extra towels?')">Can I get 2 extra towels?</button><button onclick="late()">Late check-out on Sunday?</button></div>
+    </section>
+
+    <!-- 4 checkout -->
+    <section class="screen" id="s4">
+      <div class="chathead"><div class="av">D</div><div><b style="font-size:15px">Diyafa Marina Hotel</b><div style="font-size:12px;opacity:.85">Business account ✓</div></div></div>
+      <div class="wa" id="wa4">
+        <div class="waday">Sunday</div>
+        <div class="b-in">Good morning Sara ☀️ Ready to check out? Review your bill and pay in one tap. Your key stops working once you're done.
+          <a class="linkprev" onclick="pay()"><b>Your bill · AED <span id="billAmt">2,875</span></b><span>diyafa.ae/out/48213</span></a><span class="t">09:30</span></div>
+      </div>
+      <div class="qr"><button onclick="pay()">Review &amp; pay</button></div>
+    </section>
+
+    <!-- 5 hotel funnel -->
+    <section class="screen" id="s5">
+      <div class="bar"><h2>Diyafa · Digital arrivals</h2><span class="lbl">Pilot targets</span></div>
+      <div class="body">
+        <div class="card"><b style="font-size:14px">Non-loyalty guests · 60-day pilot</b>
+          <div class="fun">
+            <div class="fr"><span>Message sent</span><div class="bar2" style="width:100%"></div><b>100%</b></div>
+            <div class="fr"><span>Opened link</span><div class="bar2" style="width:68%"></div><b>68%</b></div>
+            <div class="fr"><span>ID verified</span><div class="bar2" style="width:44%"></div><b>44%</b></div>
+            <div class="fr"><span>Checked in</span><div class="bar2" style="width:38%"></div><b>38%</b></div>
+            <div class="fr"><span>Key in wallet</span><div class="bar2" style="width:31%"></div><b>31%</b></div>
+          </div>
+          <div class="row" style="margin-top:12px;font-size:13px"><span class="muted">Assumed baseline: hotel app, same segment (to verify, H1)</span><b>~4%</b></div>
+          <div class="fun"><div class="fr"><span>App check-in</span><div class="bar2 b" style="width:4%"></div><b>4%</b></div></div>
+        </div>
+        <div class="card"><b style="font-size:14px">Biggest drop-off: ID step (−24 pts)</b><p class="muted" style="margin-top:4px">Next experiment: offer UAE PASS first for residents, and passport scan only for visitors. Hypothesis: +8 pts at this step.</p></div>
+        <div class="kpi">
+          <div><span class="muted">Guest satisfaction vs. desk</span><b>+0.3</b><span class="pill g">Guardrail held</span></div>
+          <div><span class="muted">Requests via chat, on time</span><b>91%</b></div>
+        </div>
+      </div>
+      <div class="foot"><button class="btn sec" onclick="location.href='../work/diyafa-research.html'">See the research behind it →</button></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script src="../assets/proto.js"></script>
+<script>
+  let verified=false, upgraded=false, lateOut=false;
+  function chk(){document.getElementById('c3').classList.toggle('done',document.getElementById('terms').checked);
+    document.getElementById('ciBtn').disabled=!(verified&&document.getElementById('terms').checked)}
+  function scanId(pass){const s=document.getElementById('scan');s.classList.add('on');
+    document.getElementById('scanTxt').textContent=pass?'Waiting for approval in UAE PASS…':'Scanning…';
+    setTimeout(()=>{s.classList.remove('on');document.getElementById('scanTxt').textContent=pass?'✓ Emirates ID verified via UAE PASS':'✓ Passport verified · SARA AHMED';
+      verified=true;document.getElementById('c1').classList.add('done');chk();},1200)}
+  function done1(){upgraded=document.getElementById('upg').checked;
+    document.getElementById('room').textContent=upgraded?'Room 1812':'Room 1407';
+    document.getElementById('rtype').textContent=upgraded?'Sea-view Deluxe · Floor 18':'Deluxe King · Floor 14';
+    document.getElementById('rm3').textContent=upgraded?'Room 1812':'Room 1407';
+    toast('Checked in ✓ Add your key to Wallet');setTimeout(()=>go(2),700)}
+  function unlock(){const t=document.getElementById('tap');t.classList.add('unlock');t.textContent='✓';document.getElementById('tapTxt').textContent='Unlocked. No app opened, no front desk.'}
+  function bubble(id,cls,html){const w=document.getElementById(id);w.insertAdjacentHTML('beforeend','<div class="'+cls+'">'+html+'<span class="t">now</span></div>');w.scrollTop=w.scrollHeight}
+  function ask(q){bubble('wa3','b-out',q);setTimeout(()=>bubble('wa3','b-in','Of course! 🧺 Sent to <b>Housekeeping</b>. They\'ll be at your door in about <b>10 minutes</b>.'),900);
+    setTimeout(()=>bubble('wa3','b-in','✓ Delivered. Anything else?'),2400);nextQ()}
+  function late(){lateOut=true;bubble('wa3','b-out','Late check-out on Sunday?');
+    setTimeout(()=>bubble('wa3','b-in','Yes, we can do <b>14:00 for AED 150</b>. Reply YES to confirm and your Wallet key will update automatically.'),900);
+    document.getElementById('qr3').innerHTML='<button onclick="yes()">YES</button>'}
+  function yes(){bubble('wa3','b-out','YES');setTimeout(()=>{bubble('wa3','b-in','Done ✓ Check-out is now <b>14:00</b>, and your key in Wallet has been updated.');document.getElementById('coTime').textContent='Sun 17 Jan, 14:00'},800);nextQ()}
+  function nextQ(){setTimeout(()=>{document.getElementById('qr3').innerHTML='<button onclick="go(4)">Skip to check-out day →</button>'},2600)}
+  function bill(){return 2670+(upgraded?540:0)+(lateOut?150:0)+60}
+  const _go=go; go=function(n){if(n===4)document.getElementById('billAmt').textContent=bill().toLocaleString('en-US');_go(n)};
+  function pay(){const amt=bill();
+    bubble('wa4','b-out','Paid ✓');setTimeout(()=>bubble('wa4','b-in','Thank you, Sara! You\'re checked out. AED '+amt.toLocaleString('en-US')+' charged to Visa ···· 4421 and the invoice is on its way by email. Your key has been switched off. Safe travels ✈️'),800);
+    setTimeout(()=>{document.querySelector('#s4 .qr').innerHTML='<button onclick="go(5)">Switch to hotel view →</button>'},1500)}
+</script>
+</body>
+</html>

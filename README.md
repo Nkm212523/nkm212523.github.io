@@ -16,6 +16,7 @@ Portfolio site of **Nabeel Munir**, Senior Product Manager (Fintech & Payments �
 | Nujoom: shared loyalty program | Loyalty & gamification | [/nujoom](https://nkm212523.github.io/nujoom/) |
 | Sahra Air: disruption rebooking | Airline / travel | [/sahra-air](https://nkm212523.github.io/sahra-air/) |
 | Sukoon: fractional real estate | PropTech / fintech | [/sukoon](https://nkm212523.github.io/sukoon/) |
+| Diyafa: no-app hotel check-in (WhatsApp + wallet key) | Hospitality tech | [/diyafa](https://nkm212523.github.io/diyafa/) · [research](https://nkm212523.github.io/work/diyafa-research.html) |
 
 ## 🔬 Research & customer feedback
 | Page | Link |
