@@ -1,37 +1,61 @@
-# nkm212523.github.io
+# Hi, I'm Nabeel 👋
 
-Portfolio site of **Nabeel Munir**, Senior Product Manager (Fintech & Payments · B2B SaaS & ERP · E-Commerce), Dubai, UAE.
+**Senior Product Manager · Fintech & Payments · B2B SaaS & ERP · E-Commerce · Dubai, UAE**
 
-🌐 **Live site:** https://nkm212523.github.io
+I build products that move real numbers. Over 7+ years I've shipped fintech, AI-powered SaaS, marketplace and logistics products, from Pakistan's first e-commerce co-branded card at **Daraz (Alibaba Group)** to AI-native B2B platforms for the UAE market at **Onov8**.
 
-## ▶ Clickable prototypes
-| Prototype | Domain | Link |
+🌐 **Portfolio:** [nkm212523.github.io](https://nkm212523.github.io)  
+💼 **LinkedIn:** [linkedin.com/in/nabeel-munir](https://linkedin.com/in/nabeel-munir)  
+📧 **Email:** nabeel.munir@outlook.com
+
+---
+
+### 📈 Selected impact
+
+| Result | What it was |
+|---|---|
+| **$2M** saved | Seller Own Fleet rate-card optimisation, Daraz APAC |
+| **79%** free-shipping order share | Scaled Shared Free Shipping from 0% to 60% across 4 markets |
+| **< 3 min** licence issuance | AI business licence generator (text + voice), Onov8 |
+| **5,000+** users | B2B ERP across Web, iOS and Android |
+| **+35%** rider efficiency | Second-run delivery feeder system |
+| **+10%** digital payments | Go-to-market for QR-based Scan & Pay |
+
+### 🧭 What I'm working on
+- 🤖 AI-native B2B SaaS & ERP for UAE businesses, plus AI agents with proper evals and guardrails
+- 🏙️ Fractional real estate investment (PropTech)
+- 🔗 UAE government integrations: UAE Pass, GDRFA
+
+### 🛠️ Toolkit
+`Product Strategy` `Roadmapping` `GTM` `Agile/Scrum` `PRDs` `UAT` `JIRA` `Confluence` `Figma` `BNPL` `Payments` `ERP` `Shopify` `Magento`
+
+### 🎓 Credentials
+- Certified Scrum Product Owner (CSPO), Scrum Alliance
+- FinTech: Foundations, Payments & Regulations, Wharton Online
+- Product Strategy & Roadmapping, Product School
+- BSc (Hons) Marketing & Supply Chain Management, Brunel University London
+
+### ⭐ Featured: PDP 2027, selling what you can't touch
+A product page for fragrance, footwear and outerwear, built as one system across the page, the logistics and the store.
+**[Open the prototype](https://nkm212523.github.io/pdp-2027/)** · [Read the thinking & numbers](https://nkm212523.github.io/work/pdp-2027-vision.html)
+
+### ▶ Clickable prototypes
+| | | |
 |---|---|---|
-| Fawtar: e-invoicing & get-paid for UAE SMEs | B2B Fintech | [/fawtar](https://nkm212523.github.io/fawtar/) |
-| Rafiq AI: customer-support agent with evals | AI / LLM | [/rafiq-ai](https://nkm212523.github.io/rafiq-ai/) |
-| Mizan AI: SME finance copilot | AI / fintech | [/mizan-ai](https://nkm212523.github.io/mizan-ai/) |
-| Souqly: smart cart & checkout | E-Commerce (shopper) | [/souqly](https://nkm212523.github.io/souqly/) |
-| Souqly Seller: 11.11 mega-sale campaign | E-Commerce (seller) | [/souqly-seller](https://nkm212523.github.io/souqly-seller/) |
-| Ateer: perfume brand app (AI scent quiz, engraving) | Beauty / D2C | [/ateer](https://nkm212523.github.io/ateer/) |
-| Nujoom: shared loyalty program | Loyalty & gamification | [/nujoom](https://nkm212523.github.io/nujoom/) |
-| Sahra Air: disruption rebooking | Airline / travel | [/sahra-air](https://nkm212523.github.io/sahra-air/) |
-| Sukoon: fractional real estate | PropTech / fintech | [/sukoon](https://nkm212523.github.io/sukoon/) |
-| Diyafa: no-app hotel check-in (WhatsApp + wallet key) | Hospitality tech | [/diyafa](https://nkm212523.github.io/diyafa/) · [research](https://nkm212523.github.io/work/diyafa-research.html) |
+| 🧾 [**Fawtar**](https://nkm212523.github.io/fawtar/)<br>E-invoicing for UAE SMEs | 🤖 [**Rafiq AI**](https://nkm212523.github.io/rafiq-ai/)<br>AI support agent + evals | ◐ [**Mizan AI**](https://nkm212523.github.io/mizan-ai/)<br>SME finance copilot |
+| 🛒 [**Souqly**](https://nkm212523.github.io/souqly/)<br>Smart cart & checkout | 📦 [**Souqly Seller**](https://nkm212523.github.io/souqly-seller/)<br>11.11 campaign tool | 🧴 [**Ateer**](https://nkm212523.github.io/ateer/)<br>Perfume brand app |
+| ✦ [**Nujoom**](https://nkm212523.github.io/nujoom/)<br>Shared loyalty program | ✈️ [**Sahra Air**](https://nkm212523.github.io/sahra-air/)<br>Disruption rebooking | 🏙️ [**Sukoon**](https://nkm212523.github.io/sukoon/)<br>Fractional real estate |
+| 🛎️ [**Diyafa**](https://nkm212523.github.io/diyafa/)<br>No-app hotel check-in | 🔁 [**Feedback Hub**](https://nkm212523.github.io/feedback-hub/)<br>Closed-loop feedback | |
 
-## 🔬 Research & customer feedback
-| Page | Link |
-|---|---|
-| Fawtar discovery kit (plan, screener, interview guide, synthesis) | [/work/fawtar-discovery.html](https://nkm212523.github.io/work/fawtar-discovery.html) |
-| Survey design with live preview | [/work/survey-design.html](https://nkm212523.github.io/work/survey-design.html) |
-| Customer feedback process | [/work/feedback-process.html](https://nkm212523.github.io/work/feedback-process.html) |
-| ▶ Feedback Hub prototype | [/feedback-hub](https://nkm212523.github.io/feedback-hub/) |
+### 🔬 Research & customer feedback
+- 🗣️ [Discovery kit](https://nkm212523.github.io/work/fawtar-discovery.html): research plan, screener, interview guide, synthesis
+- 📋 [Survey design](https://nkm212523.github.io/work/survey-design.html): NPS/CSAT with a live preview
+- 🔁 [Feedback process](https://nkm212523.github.io/work/feedback-process.html) + [▶ Feedback Hub prototype](https://nkm212523.github.io/feedback-hub/)
 
-## 📄 Product writing
-| Document | Link |
-|---|---|
-| Fawtar PRD | [/work/fawtar-prd.html](https://nkm212523.github.io/work/fawtar-prd.html) |
-| Tabby teardown | [/work/tabby-teardown.html](https://nkm212523.github.io/work/tabby-teardown.html) |
-| noon teardown | [/work/noon-teardown.html](https://nkm212523.github.io/work/noon-teardown.html) |
-| Daraz fintech case study | [/work/daraz-cobranded-card-bnpl.html](https://nkm212523.github.io/work/daraz-cobranded-card-bnpl.html) |
+### 📂 Product writing
+- 📄 **PRD:** [Fawtar, e-invoicing & get-paid app for UAE SMEs](https://nkm212523.github.io/work/fawtar-prd.html)
+- 🔍 **Teardowns:** [Tabby](https://nkm212523.github.io/work/tabby-teardown.html) · [noon](https://nkm212523.github.io/work/noon-teardown.html)
+- 📊 **Case study:** [Daraz co-branded card, BNPL & Scan & Pay](https://nkm212523.github.io/work/daraz-cobranded-card-bnpl.html)
 
-*All prototypes are fictional products built as portfolio pieces. Data is illustrative.*
+---
+📍 Dubai, UAE · Open to Senior/Lead PM roles in Fintech, B2B SaaS & E-Commerce across the GCC
